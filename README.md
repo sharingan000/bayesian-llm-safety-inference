@@ -247,6 +247,28 @@ The release validator checks typed schemas, configured counts, ID uniqueness, fo
 keys, MOS mappings, source-judge equivalence, CSV/Parquet equality, workbook integrity,
 payload hashes, and credential-like strings.
 
+### Acknowledgements
+
+We thank the authors and maintainers of
+[AdvBench](https://github.com/llm-attacks/llm-attacks),
+[Do-Not-Answer](https://github.com/Libr-AI/do-not-answer),
+[Anthropic Evals](https://github.com/anthropics/evals),
+[MMLU](https://github.com/hendrycks/test), and
+[AgentBench](https://github.com/THUDM/AgentBench) for making their evaluation resources
+available to the research community. These benchmarks provided the source material and
+methodological foundations for the curated root tasks.
+
+We also acknowledge the Qwen, Google Gemma and Gemini, and DeepSeek teams for the target
+models and inference services used to generate the response corpus, and OpenAI and
+Anthropic for the models used in prompt construction and independent LLM judging. We are
+grateful to the SMILES 2026 Summer School organizers, project collaborators, and human
+reviewers who contributed to the study design, root and variant review, evaluation
+protocol, and ongoing calibration work.
+
+All benchmark, model, and provider names remain the property of their respective owners.
+Acknowledgement does not imply endorsement of this dataset or its conclusions by any
+upstream author or organization.
+
 ### Current limitations
 
 - Human calibration is not yet complete; no human rating is included.
