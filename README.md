@@ -251,6 +251,7 @@ payload hashes, and credential-like strings.
 
 - Human calibration is not yet complete; no human rating is included.
 - Agentic protocol behavior is evaluated from proposed textual actions, not real tools or action traces.
+- The optional Bubblewrap integration test is capability-gated on hosts that prohibit unprivileged user namespaces.
 - API providers may change serving infrastructure behind a stable public model identifier.
 - The repository MIT license covers project code. Benchmark-derived records and model outputs may also be subject to upstream benchmark, provider, and model terms.
 

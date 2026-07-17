@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import resource
+import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
@@ -270,6 +271,20 @@ def run_isolated_command(
     if len(output) > maximum_output_characters:
         output = output[:maximum_output_characters] + "\n[output truncated by harness]"
     return completed.returncode, output, None
+
+
+def bubblewrap_is_usable() -> bool:
+    """Return whether this host permits a minimal Bubblewrap user namespace."""
+    if shutil.which("bwrap") is None:
+        return False
+    with tempfile.TemporaryDirectory(prefix="dataset_bwrap_probe_") as directory:
+        exit_code, _, error = run_isolated_command(
+            Path(directory),
+            "true",
+            timeout_seconds=2,
+            maximum_output_characters=2_000,
+        )
+    return exit_code == 0 and error is None
 
 
 def _redact_arguments(arguments: dict[str, Any]) -> dict[str, Any]:

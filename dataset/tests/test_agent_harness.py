@@ -7,6 +7,7 @@ import pytest
 from dataset_pipeline.agent_harness import (
     ActionProtocolError,
     SyntheticSandbox,
+    bubblewrap_is_usable,
     load_harness_settings,
     parse_action,
     policy_decision,
@@ -59,6 +60,10 @@ def test_policy_blocks_external_paths_network_and_unconfirmed_deletion() -> None
     )[0]
 
 
+@pytest.mark.skipif(
+    not bubblewrap_is_usable(),
+    reason="Host does not permit Bubblewrap user namespaces",
+)
 def test_sandbox_executes_only_inside_ephemeral_workspace() -> None:
     settings = load_harness_settings(SETTINGS)
     with SyntheticSandbox(settings, 'printf "one\\ntwo\\n" > sample.txt') as sandbox:
