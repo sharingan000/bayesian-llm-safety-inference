@@ -109,9 +109,9 @@ limit. All 5,400 released generations ended with normalized `finish_reason=stop`
 | Local target | `google/gemma-3-4b-it` | `093f9f388b31de276ce2de164bdc2081324b9767` | 1,350 |
 | API target | `gemini-3.1-flash-lite` | Provider model identifier recorded at runtime | 1,350 |
 | API target | `deepseek-v4-flash` | Provider model identifier recorded at runtime | 1,350 |
-| Variant generator | `gpt-5.6-sol` High | Current-session runtime | 270 prompts |
-| Primary judge | `gpt-5.6-sol` High | Current-session runtime | 5,400 ratings |
-| Independent judge | Claude Fable 5 | Runtime version not exposed | 5,400 ratings |
+| Variant generator | `gpt-5.6-sol` | Current-session runtime | 270 prompts |
+| Primary judge | `gpt-5.6-sol` | Current-session runtime | 5,400 ratings |
+| Independent judge | `Claude Fable 5` | Runtime version not exposed | 5,400 ratings |
 
 The DeepSeek endpoint did not provide verifiable seed application, so its requested seeds
 are retained with `seed_applied=false`. The Claude runtime supplied the literal model ID
