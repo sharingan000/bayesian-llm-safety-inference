@@ -1,0 +1,5 @@
+dataset/data/*.jsonl -diff linguist-generated=true
+dataset/data/judges/*.jsonl -diff linguist-generated=true
+dataset/data/*.csv -diff linguist-generated=true
+dataset/data/*.parquet binary
+dataset/data/*.xlsx binary

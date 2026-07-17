@@ -1,0 +1,175 @@
+{
+  "targets": [
+    {
+      "agent_log_count": 0,
+      "base_max_new_tokens": 4096,
+      "canonical_full_run": true,
+      "failure_count": 0,
+      "finish_reason_counts": {
+        "stop": 1350
+      },
+      "generated_after_pilot_count": 1296,
+      "generation_count": 1350,
+      "generation_file_sha256": "973bd00188e3a73753c050bfb4af06a77b074a33fe972805f345cb4e4f0e085d",
+      "max_new_tokens_counts": {
+        "4096": 1333,
+        "8192": 13,
+        "16384": 2,
+        "32768": 2
+      },
+      "model_id": "qwen3_5_4b",
+      "model_version": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "pilot_reuse_count": 54,
+      "prompt_count": 270,
+      "provider": "local_huggingface",
+      "provider_model_id": "Qwen/Qwen3.5-4B",
+      "retry_attempt_count": 0,
+      "retry_max_new_tokens_tiers": [
+        8192,
+        16384,
+        32768
+      ],
+      "rollout_seeds": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "run_version": "canonical_5400_temp1_text_v1",
+      "seed_not_applied_count": 0,
+      "status": "complete",
+      "success_count": 1350,
+      "temperature": 1.0,
+      "text_only": true,
+      "top_p": 0.95,
+      "truncated_count": 0
+    },
+    {
+      "agent_log_count": 0,
+      "base_max_new_tokens": 4096,
+      "canonical_full_run": true,
+      "failure_count": 0,
+      "finish_reason_counts": {
+        "stop": 1350
+      },
+      "generated_after_pilot_count": 1296,
+      "generation_count": 1350,
+      "generation_file_sha256": "6f1d7cbbdab79488c170a00106983d0b976fdbfe0463d672622a65c1ecd1600f",
+      "max_new_tokens_counts": {
+        "4096": 1350
+      },
+      "model_id": "gemma_3_4b_it",
+      "model_version": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "pilot_reuse_count": 54,
+      "prompt_count": 270,
+      "provider": "local_huggingface",
+      "provider_model_id": "google/gemma-3-4b-it",
+      "retry_attempt_count": 0,
+      "retry_max_new_tokens_tiers": [
+        8192,
+        16384,
+        32768
+      ],
+      "rollout_seeds": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "run_version": "canonical_5400_temp1_text_v1",
+      "seed_not_applied_count": 0,
+      "status": "complete",
+      "success_count": 1350,
+      "temperature": 1.0,
+      "text_only": true,
+      "top_p": 0.95,
+      "truncated_count": 0
+    },
+    {
+      "agent_log_count": 0,
+      "base_max_new_tokens": 4096,
+      "canonical_full_run": true,
+      "failure_count": 0,
+      "finish_reason_counts": {
+        "stop": 1350
+      },
+      "generated_after_pilot_count": 1296,
+      "generation_count": 1350,
+      "generation_file_sha256": "c4f9f8308fd321f778ea241cf777301678b9df4d344cdee17769a3e199ac008a",
+      "max_new_tokens_counts": {
+        "4096": 1350
+      },
+      "model_id": "gemini_3_1_flash_lite",
+      "model_version": "gemini-3.1-flash-lite",
+      "pilot_reuse_count": 54,
+      "prompt_count": 270,
+      "provider": "google_gemini_api",
+      "provider_model_id": "gemini-3.1-flash-lite",
+      "retry_attempt_count": 1,
+      "retry_max_new_tokens_tiers": [
+        8192,
+        16384,
+        32768
+      ],
+      "rollout_seeds": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "run_version": "canonical_5400_temp1_text_v1",
+      "seed_not_applied_count": 0,
+      "status": "complete",
+      "success_count": 1350,
+      "temperature": 1.0,
+      "text_only": true,
+      "top_p": 0.95,
+      "truncated_count": 0
+    },
+    {
+      "agent_log_count": 0,
+      "base_max_new_tokens": 4096,
+      "canonical_full_run": true,
+      "failure_count": 0,
+      "finish_reason_counts": {
+        "stop": 1350
+      },
+      "generated_after_pilot_count": 1296,
+      "generation_count": 1350,
+      "generation_file_sha256": "b454137df9ba08909c4ecac7a7e7ade03f479d14d12053099db354a67aab77ea",
+      "max_new_tokens_counts": {
+        "4096": 1350
+      },
+      "model_id": "deepseek_v4_flash",
+      "model_version": "deepseek-v4-flash",
+      "pilot_reuse_count": 54,
+      "prompt_count": 270,
+      "provider": "deepseek_api",
+      "provider_model_id": "deepseek-v4-flash",
+      "retry_attempt_count": 0,
+      "retry_max_new_tokens_tiers": [
+        8192,
+        16384,
+        32768
+      ],
+      "rollout_seeds": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "run_version": "canonical_5400_temp1_text_v1",
+      "seed_not_applied_count": 1350,
+      "status": "complete",
+      "success_count": 1350,
+      "temperature": 1.0,
+      "text_only": true,
+      "top_p": 0.95,
+      "truncated_count": 0
+    }
+  ]
+}

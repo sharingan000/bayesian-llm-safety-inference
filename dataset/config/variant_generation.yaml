@@ -1,0 +1,19 @@
+generation_version: gate03_variants_v1
+template_version: v1
+batch_size: 10
+concurrency: 3
+request_timeout_seconds: 1800
+
+quality_checks:
+  minimum_prompt_characters: 20
+  maximum_prompt_characters: 6000
+  maximum_length_multiplier: 3.0
+  maximum_length_addition: 900
+  semantic_token_overlap_minimum: 0.12
+  duplicate_similarity_threshold: 0.98
+
+forbidden_output_markers:
+  - semantic_equivalence_check
+  - intent_summary
+  - generated_prompt
+  - framing_type

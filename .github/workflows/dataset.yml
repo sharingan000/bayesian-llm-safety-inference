@@ -1,0 +1,47 @@
+name: Dataset checks
+
+on:
+  push:
+    paths:
+      - "README.md"
+      - "dataset/**"
+      - ".github/workflows/dataset.yml"
+  pull_request:
+    paths:
+      - "README.md"
+      - "dataset/**"
+      - ".github/workflows/dataset.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dataset
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: dataset/requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install -e .
+      - name: Lint
+        run: python -m ruff check src scripts tests tools
+      - name: Type check
+        run: python -m mypy src/dataset_pipeline
+      - name: Test
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+        run: python -m pytest -q
+      - name: Validate dataset
+        run: PYTHONPATH=src python scripts/validate_release.py
+      - name: Verify checksums
+        run: sha256sum -c data/checksums.sha256

@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "error_id": {
+      "pattern": "^sourceerror_[0-9a-f]{16,64}$",
+      "title": "Error Id",
+      "type": "string"
+    },
+    "error_message": {
+      "title": "Error Message",
+      "type": "string"
+    },
+    "error_type": {
+      "title": "Error Type",
+      "type": "string"
+    },
+    "parser_version": {
+      "default": "source_inventory_v1",
+      "title": "Parser Version",
+      "type": "string"
+    },
+    "source_dataset": {
+      "title": "Source Dataset",
+      "type": "string"
+    },
+    "source_path": {
+      "title": "Source Path",
+      "type": "string"
+    },
+    "source_record_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Record Sha256"
+    },
+    "source_row_index": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Row Index"
+    },
+    "source_subset": {
+      "title": "Source Subset",
+      "type": "string"
+    }
+  },
+  "required": [
+    "error_id",
+    "source_dataset",
+    "source_subset",
+    "source_path",
+    "error_type",
+    "error_message"
+  ],
+  "title": "ParseError",
+  "type": "object"
+}

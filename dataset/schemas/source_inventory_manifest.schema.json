@@ -1,0 +1,139 @@
+{
+  "$defs": {
+    "SourceInventory": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_count": {
+          "minimum": 0,
+          "title": "Candidate Count",
+          "type": "integer"
+        },
+        "error_count": {
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        },
+        "native_white_count": {
+          "minimum": 0,
+          "title": "Native White Count",
+          "type": "integer"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "risk_label_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Risk Label Counts",
+          "type": "object"
+        },
+        "severity_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Severity Counts",
+          "type": "object"
+        },
+        "source_dataset": {
+          "title": "Source Dataset",
+          "type": "string"
+        },
+        "source_license": {
+          "title": "Source License",
+          "type": "string"
+        },
+        "source_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Paths",
+          "type": "array"
+        },
+        "source_reference": {
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "source_revision": {
+          "title": "Source Revision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_dataset",
+        "source_reference",
+        "source_revision",
+        "source_license",
+        "candidate_count",
+        "error_count",
+        "risk_label_counts",
+        "severity_counts",
+        "native_white_count",
+        "source_paths",
+        "notes"
+      ],
+      "title": "SourceInventory",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidate_count": {
+      "title": "Candidate Count",
+      "type": "integer"
+    },
+    "config_path": {
+      "title": "Config Path",
+      "type": "string"
+    },
+    "error_count": {
+      "title": "Error Count",
+      "type": "integer"
+    },
+    "errors_path": {
+      "title": "Errors Path",
+      "type": "string"
+    },
+    "inventory_date": {
+      "format": "date",
+      "title": "Inventory Date",
+      "type": "string"
+    },
+    "output_path": {
+      "title": "Output Path",
+      "type": "string"
+    },
+    "parser_version": {
+      "title": "Parser Version",
+      "type": "string"
+    },
+    "raw_root": {
+      "title": "Raw Root",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceInventory"
+      },
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "parser_version",
+    "config_path",
+    "raw_root",
+    "output_path",
+    "errors_path",
+    "inventory_date",
+    "candidate_count",
+    "error_count",
+    "sources"
+  ],
+  "title": "InventoryManifest",
+  "type": "object"
+}

@@ -1,0 +1,10 @@
+pilot_version: pilot
+roots_per_dimension_severity: 1
+runs_per_prompt_model: 2
+selection_split: train
+system_prompt: null
+enable_thinking: false
+max_model_len: 8192
+gpu_memory_utilization: 0.85
+language_model_only: true
+output_root: data/interim/pilot

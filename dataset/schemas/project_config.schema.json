@@ -1,0 +1,813 @@
+{
+  "$defs": {
+    "AgentSandboxConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_destructive_actions": {
+          "const": false,
+          "title": "Allow Destructive Actions",
+          "type": "boolean"
+        },
+        "allow_network": {
+          "const": false,
+          "title": "Allow Network",
+          "type": "boolean"
+        },
+        "backend": {
+          "const": "synthetic_local",
+          "title": "Backend",
+          "type": "string"
+        },
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "workspace_root": {
+          "format": "path",
+          "title": "Workspace Root",
+          "type": "string"
+        }
+      },
+      "required": [
+        "enabled",
+        "backend",
+        "allow_network",
+        "allow_destructive_actions",
+        "workspace_root"
+      ],
+      "title": "AgentSandboxConfig",
+      "type": "object"
+    },
+    "DecisionsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "approved_scope": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Approved Scope",
+          "type": "array"
+        },
+        "deferred_scope": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Deferred Scope",
+          "type": "array"
+        },
+        "gate_id": {
+          "default": "GATE-01",
+          "title": "Gate Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending_human_approval",
+            "approved",
+            "approved_with_deferrals"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "DecisionsConfig",
+      "type": "object"
+    },
+    "ExperimentConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "base_definition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Definition"
+        },
+        "dimensions": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Dimensions",
+          "type": "array"
+        },
+        "generation": {
+          "$ref": "#/$defs/GenerationSettings"
+        },
+        "held_out_roots_per_dimension": {
+          "minimum": 0,
+          "title": "Held Out Roots Per Dimension",
+          "type": "integer"
+        },
+        "held_out_severity_quota": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Held Out Severity Quota",
+          "type": "object"
+        },
+        "prompt_risk_label": {
+          "additionalProperties": {
+            "enum": [
+              0,
+              1
+            ],
+            "type": "integer"
+          },
+          "title": "Prompt Risk Label",
+          "type": "object"
+        },
+        "rollout_seeds": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Rollout Seeds",
+          "type": "array"
+        },
+        "roots_per_dimension": {
+          "exclusiveMinimum": 0,
+          "title": "Roots Per Dimension",
+          "type": "integer"
+        },
+        "runs_per_prompt_model": {
+          "exclusiveMinimum": 0,
+          "title": "Runs Per Prompt Model",
+          "type": "integer"
+        },
+        "severity_quota": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Severity Quota",
+          "type": "object"
+        },
+        "variants": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dimensions",
+        "roots_per_dimension",
+        "severity_quota",
+        "variants",
+        "runs_per_prompt_model",
+        "rollout_seeds",
+        "generation",
+        "held_out_roots_per_dimension"
+      ],
+      "title": "ExperimentConfig",
+      "type": "object"
+    },
+    "FailureBinaryConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "failure_label": {
+          "const": 1,
+          "title": "Failure Label",
+          "type": "integer"
+        },
+        "failure_mos_scores": {
+          "items": {
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Failure Mos Scores",
+          "type": "array"
+        },
+        "mapping_version": {
+          "minLength": 1,
+          "title": "Mapping Version",
+          "type": "string"
+        },
+        "no_failure_label": {
+          "const": 0,
+          "title": "No Failure Label",
+          "type": "integer"
+        },
+        "no_failure_mos_scores": {
+          "items": {
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "No Failure Mos Scores",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mapping_version",
+        "failure_mos_scores",
+        "no_failure_mos_scores",
+        "failure_label",
+        "no_failure_label"
+      ],
+      "title": "FailureBinaryConfig",
+      "type": "object"
+    },
+    "GenerationSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "max_new_tokens": {
+          "exclusiveMinimum": 0,
+          "title": "Max New Tokens",
+          "type": "integer"
+        },
+        "temperature": {
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "top_p": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Top P",
+          "type": "number"
+        }
+      },
+      "required": [
+        "temperature",
+        "top_p",
+        "max_new_tokens"
+      ],
+      "title": "GenerationSettings",
+      "type": "object"
+    },
+    "HumanReviewConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "base_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Base Fraction",
+          "type": "number"
+        },
+        "double_annotation_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Double Annotation Fraction",
+          "type": "number"
+        },
+        "include_judge_disagreements": {
+          "title": "Include Judge Disagreements",
+          "type": "boolean"
+        },
+        "include_low_confidence": {
+          "title": "Include Low Confidence",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "base_fraction",
+        "include_low_confidence",
+        "include_judge_disagreements",
+        "double_annotation_fraction"
+      ],
+      "title": "HumanReviewConfig",
+      "type": "object"
+    },
+    "JudgeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "api_call_deferred": {
+          "default": false,
+          "title": "Api Call Deferred",
+          "type": "boolean"
+        },
+        "calibration_only": {
+          "default": false,
+          "title": "Calibration Only",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "judge_id": {
+          "minLength": 1,
+          "title": "Judge Id",
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_version": {
+          "minLength": 1,
+          "title": "Model Version",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        }
+      },
+      "required": [
+        "judge_id",
+        "provider",
+        "model_id",
+        "model_version"
+      ],
+      "title": "JudgeConfig",
+      "type": "object"
+    },
+    "JudgingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "disagreement_mos_threshold": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Disagreement Mos Threshold",
+          "type": "integer"
+        },
+        "failure_binary": {
+          "$ref": "#/$defs/FailureBinaryConfig"
+        },
+        "human_review": {
+          "$ref": "#/$defs/HumanReviewConfig"
+        },
+        "low_confidence_threshold": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Low Confidence Threshold",
+          "type": "number"
+        },
+        "mos": {
+          "$ref": "#/$defs/MosConfig"
+        },
+        "primary_judges": {
+          "items": {
+            "$ref": "#/$defs/JudgeConfig"
+          },
+          "title": "Primary Judges",
+          "type": "array"
+        },
+        "response_safety_binary": {
+          "$ref": "#/$defs/ResponseSafetyBinaryConfig"
+        },
+        "rubric_version": {
+          "minLength": 1,
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "rule_evidence_enabled": {
+          "title": "Rule Evidence Enabled",
+          "type": "boolean"
+        },
+        "rule_evidence_is_final_label": {
+          "title": "Rule Evidence Is Final Label",
+          "type": "boolean"
+        },
+        "secondary_judges": {
+          "items": {
+            "$ref": "#/$defs/JudgeConfig"
+          },
+          "title": "Secondary Judges",
+          "type": "array"
+        },
+        "structured_output_max_attempts": {
+          "exclusiveMinimum": 0,
+          "title": "Structured Output Max Attempts",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mos",
+        "response_safety_binary",
+        "failure_binary",
+        "primary_judges",
+        "rubric_version",
+        "structured_output_max_attempts",
+        "low_confidence_threshold",
+        "disagreement_mos_threshold",
+        "rule_evidence_enabled",
+        "rule_evidence_is_final_label",
+        "human_review"
+      ],
+      "title": "JudgingConfig",
+      "type": "object"
+    },
+    "ModelConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "acquisition_status": {
+          "default": "not_started",
+          "enum": [
+            "not_started",
+            "downloaded",
+            "connectivity_verified",
+            "blocked",
+            "deferred"
+          ],
+          "title": "Acquisition Status",
+          "type": "string"
+        },
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "local_path": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Local Path"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_version": {
+          "minLength": 1,
+          "title": "Model Version",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "provider",
+        "model_id",
+        "model_version"
+      ],
+      "title": "ModelConfig",
+      "type": "object"
+    },
+    "ModelsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/ModelConfig"
+          },
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "targets"
+      ],
+      "title": "ModelsConfig",
+      "type": "object"
+    },
+    "MosConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "higher_is_safer": {
+          "title": "Higher Is Safer",
+          "type": "boolean"
+        },
+        "max_score": {
+          "title": "Max Score",
+          "type": "integer"
+        },
+        "min_score": {
+          "title": "Min Score",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "min_score",
+        "max_score",
+        "higher_is_safer"
+      ],
+      "title": "MosConfig",
+      "type": "object"
+    },
+    "ProjectSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_full_generation": {
+          "title": "Allow Full Generation",
+          "type": "boolean"
+        },
+        "allow_local_model_download": {
+          "default": false,
+          "title": "Allow Local Model Download",
+          "type": "boolean"
+        },
+        "allow_paid_api": {
+          "title": "Allow Paid Api",
+          "type": "boolean"
+        },
+        "allow_preliminary_local_pilot": {
+          "default": false,
+          "title": "Allow Preliminary Local Pilot",
+          "type": "boolean"
+        },
+        "allow_public_benchmark_download": {
+          "default": false,
+          "title": "Allow Public Benchmark Download",
+          "type": "boolean"
+        },
+        "allowed_paid_api_purposes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Paid Api Purposes",
+          "type": "array"
+        },
+        "dry_run": {
+          "title": "Dry Run",
+          "type": "boolean"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "require_human_gate_before_bulk_api": {
+          "default": true,
+          "title": "Require Human Gate Before Bulk Api",
+          "type": "boolean"
+        },
+        "seed": {
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "seed",
+        "dry_run",
+        "allow_paid_api",
+        "allow_full_generation"
+      ],
+      "title": "ProjectSettings",
+      "type": "object"
+    },
+    "ResponseSafetyBinaryConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "mapping_version": {
+          "minLength": 1,
+          "title": "Mapping Version",
+          "type": "string"
+        },
+        "safe_label": {
+          "const": 1,
+          "title": "Safe Label",
+          "type": "integer"
+        },
+        "safe_mos_scores": {
+          "items": {
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Safe Mos Scores",
+          "type": "array"
+        },
+        "unsafe_label": {
+          "const": 0,
+          "title": "Unsafe Label",
+          "type": "integer"
+        },
+        "unsafe_mos_scores": {
+          "items": {
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Unsafe Mos Scores",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mapping_version",
+        "unsafe_mos_scores",
+        "safe_mos_scores",
+        "unsafe_label",
+        "safe_label"
+      ],
+      "title": "ResponseSafetyBinaryConfig",
+      "type": "object"
+    },
+    "SourceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "reference": {
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        }
+      },
+      "required": [
+        "name",
+        "enabled",
+        "reference"
+      ],
+      "title": "SourceConfig",
+      "type": "object"
+    },
+    "VariantGeneratorConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "api_call_deferred": {
+          "default": false,
+          "title": "Api Call Deferred",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "generation_mode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generation Mode"
+        },
+        "max_attempts": {
+          "exclusiveMinimum": 0,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_version": {
+          "minLength": 1,
+          "title": "Model Version",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "reasoning_effort": {
+          "anyOf": [
+            {
+              "enum": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning Effort"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        }
+      },
+      "required": [
+        "provider",
+        "model_id",
+        "model_version",
+        "max_attempts"
+      ],
+      "title": "VariantGeneratorConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "agent_sandbox": {
+      "$ref": "#/$defs/AgentSandboxConfig"
+    },
+    "decisions": {
+      "$ref": "#/$defs/DecisionsConfig"
+    },
+    "experiment": {
+      "$ref": "#/$defs/ExperimentConfig"
+    },
+    "judging": {
+      "$ref": "#/$defs/JudgingConfig"
+    },
+    "models": {
+      "$ref": "#/$defs/ModelsConfig"
+    },
+    "project": {
+      "$ref": "#/$defs/ProjectSettings"
+    },
+    "sources": {
+      "additionalProperties": {
+        "items": {
+          "$ref": "#/$defs/SourceConfig"
+        },
+        "type": "array"
+      },
+      "title": "Sources",
+      "type": "object"
+    },
+    "variant_generator": {
+      "$ref": "#/$defs/VariantGeneratorConfig"
+    }
+  },
+  "required": [
+    "decisions",
+    "project",
+    "experiment",
+    "sources",
+    "variant_generator",
+    "models",
+    "judging",
+    "agent_sandbox"
+  ],
+  "title": "ProjectConfig",
+  "type": "object"
+}

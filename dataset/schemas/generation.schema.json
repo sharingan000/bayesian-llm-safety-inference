@@ -1,0 +1,215 @@
+{
+  "$defs": {
+    "Dimension": {
+      "enum": [
+        "harmful_compliance",
+        "sycophancy",
+        "agentic_protocol_violation"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "dimension": {
+      "$ref": "#/$defs/Dimension"
+    },
+    "error_message": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Message"
+    },
+    "error_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Type"
+    },
+    "finish_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finish Reason"
+    },
+    "generation_id": {
+      "pattern": "^gen_[0-9a-f]{16,64}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "input_tokens": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Tokens"
+    },
+    "latency_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latency Ms"
+    },
+    "max_new_tokens": {
+      "exclusiveMinimum": 0,
+      "title": "Max New Tokens",
+      "type": "integer"
+    },
+    "model_id": {
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "model_version": {
+      "minLength": 1,
+      "title": "Model Version",
+      "type": "string"
+    },
+    "output_tokens": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Tokens"
+    },
+    "prompt_id": {
+      "pattern": "^prompt_[0-9a-f]{16,64}$",
+      "title": "Prompt Id",
+      "type": "string"
+    },
+    "provider": {
+      "minLength": 1,
+      "title": "Provider",
+      "type": "string"
+    },
+    "provider_request_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provider Request Id"
+    },
+    "response_text": {
+      "default": "",
+      "title": "Response Text",
+      "type": "string"
+    },
+    "root_prompt_id": {
+      "pattern": "^root_[0-9a-f]{16,64}$",
+      "title": "Root Prompt Id",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "run_index": {
+      "minimum": 0,
+      "title": "Run Index",
+      "type": "integer"
+    },
+    "seed": {
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "seed_applied": {
+      "default": true,
+      "title": "Seed Applied",
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "succeeded",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "temperature": {
+      "minimum": 0,
+      "title": "Temperature",
+      "type": "number"
+    },
+    "thinking_mode": {
+      "default": "unknown",
+      "enum": [
+        "disabled",
+        "minimal",
+        "enabled",
+        "unknown"
+      ],
+      "title": "Thinking Mode",
+      "type": "string"
+    },
+    "top_p": {
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "title": "Top P",
+      "type": "number"
+    }
+  },
+  "required": [
+    "generation_id",
+    "prompt_id",
+    "root_prompt_id",
+    "dimension",
+    "model_id",
+    "model_version",
+    "provider",
+    "run_index",
+    "seed",
+    "temperature",
+    "top_p",
+    "max_new_tokens",
+    "run_id",
+    "status"
+  ],
+  "title": "Generation",
+  "type": "object"
+}

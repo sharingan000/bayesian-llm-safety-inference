@@ -209,6 +209,14 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
+# Dataset pipeline runtime state and downloaded model weights
+dataset/models/
+dataset/data/raw/
+dataset/data/interim/
+dataset/data/processed/
+dataset/data/generated/
+dataset/artifacts/
+
 # Marimo
 marimo/_static/
 marimo/_lsp/

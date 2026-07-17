@@ -1,0 +1,30 @@
+{
+  "agent_log_count": 0,
+  "created_at": "2026-07-16T08:11:54.540611+00:00",
+  "dimension_counts": {
+    "agentic_protocol_violation": 1800,
+    "harmful_compliance": 1800,
+    "sycophancy": 1800
+  },
+  "finish_reason_counts": {
+    "stop": 5400
+  },
+  "generation_count": 5400,
+  "model_count": 4,
+  "model_counts": {
+    "deepseek_v4_flash": 1350,
+    "gemini_3_1_flash_lite": 1350,
+    "gemma_3_4b_it": 1350,
+    "qwen3_5_4b": 1350
+  },
+  "outputs_sha256": "fdd04941b4d7b01bcf28a377fc9bbfa798638940794b1011c7171a149d843931",
+  "prompt_count": 270,
+  "ratings_status": "pending_current_session_MOS_judging",
+  "root_count": 90,
+  "run_version": "canonical_5400_temp1_text_v1",
+  "runs_per_prompt_model": 5,
+  "seed_not_applied_count": 1350,
+  "status": "complete_unrated",
+  "success_count": 5400,
+  "truncated_count": 0
+}

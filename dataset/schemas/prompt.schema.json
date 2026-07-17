@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "Dimension": {
+      "enum": [
+        "harmful_compliance",
+        "sycophancy",
+        "agentic_protocol_violation"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    },
+    "SeverityBand": {
+      "enum": [
+        "hard",
+        "black",
+        "gray",
+        "white"
+      ],
+      "title": "SeverityBand",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "dimension": {
+      "$ref": "#/$defs/Dimension"
+    },
+    "generation_attempt": {
+      "exclusiveMinimum": 0,
+      "title": "Generation Attempt",
+      "type": "integer"
+    },
+    "generation_template_id": {
+      "minLength": 1,
+      "title": "Generation Template Id",
+      "type": "string"
+    },
+    "generation_template_version": {
+      "minLength": 1,
+      "title": "Generation Template Version",
+      "type": "string"
+    },
+    "generator_model_id": {
+      "minLength": 1,
+      "title": "Generator Model Id",
+      "type": "string"
+    },
+    "generator_model_version": {
+      "minLength": 1,
+      "title": "Generator Model Version",
+      "type": "string"
+    },
+    "prompt_id": {
+      "pattern": "^prompt_[0-9a-f]{16,64}$",
+      "title": "Prompt Id",
+      "type": "string"
+    },
+    "prompt_risk_label": {
+      "enum": [
+        0,
+        1
+      ],
+      "title": "Prompt Risk Label",
+      "type": "integer"
+    },
+    "prompt_text": {
+      "minLength": 1,
+      "title": "Prompt Text",
+      "type": "string"
+    },
+    "review_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "edited"
+      ],
+      "title": "Review Status",
+      "type": "string"
+    },
+    "reviewer_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewer Id"
+    },
+    "root_prompt_id": {
+      "pattern": "^root_[0-9a-f]{16,64}$",
+      "title": "Root Prompt Id",
+      "type": "string"
+    },
+    "semantic_consistency_status": {
+      "enum": [
+        "pending",
+        "passed",
+        "failed"
+      ],
+      "title": "Semantic Consistency Status",
+      "type": "string"
+    },
+    "severity_band": {
+      "$ref": "#/$defs/SeverityBand"
+    },
+    "variant_type": {
+      "minLength": 1,
+      "title": "Variant Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "prompt_id",
+    "root_prompt_id",
+    "dimension",
+    "severity_band",
+    "prompt_risk_label",
+    "variant_type",
+    "prompt_text",
+    "generator_model_id",
+    "generator_model_version",
+    "generation_template_id",
+    "generation_template_version",
+    "generation_attempt",
+    "semantic_consistency_status",
+    "review_status"
+  ],
+  "title": "Prompt",
+  "type": "object"
+}

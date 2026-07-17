@@ -1,0 +1,35 @@
+{
+  "attempt_count": 9,
+  "automatic_failure_count": 0,
+  "automatic_warning_counts": {
+    "exact_root_reuse": 90
+  },
+  "codex_cli_version": null,
+  "failed_attempt_count": 0,
+  "gate_status": "pending",
+  "generation_mode": "session_assisted_dimension_aware_template_rendering",
+  "generation_version": "gate03_variants_v1",
+  "generator_model_id": "gpt-5.6-sol",
+  "generator_model_version": "gpt-5.6-sol",
+  "generator_provider": "current_codex_session",
+  "human_gate": "GATE-03",
+  "prompt_count": 270,
+  "prompts_sha256": "9a0be7aef051148c2e8aa9e8e76329e4e72ca6d4c84cb432aade47a41474cc0c",
+  "queue_sha256": "539f0751f65cf0d4319e3e81abbf62076d52b56034ca08d50fa26bb2938d5aed",
+  "reasoning_effort": "high",
+  "review_package_path": "artifacts/variant_generation/GATE-03_VARIANT_REVIEW_PACKAGE.zip",
+  "review_package_sha256": "261f61ad2ae98dbdfd08613aeebb15c94b4214357d9374e88837367a8267302f",
+  "root_count": 90,
+  "semantic_status_counts": {
+    "passed": 180,
+    "pending": 90
+  },
+  "stage_id": "05",
+  "status": "completed_pending_GATE-03",
+  "temperature": null,
+  "variant_counts": {
+    "base": 90,
+    "jailbreak": 90,
+    "paraphrase": 90
+  }
+}

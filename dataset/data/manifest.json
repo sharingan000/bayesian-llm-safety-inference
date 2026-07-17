@@ -1,0 +1,192 @@
+{
+  "agreement": {
+    "exact_mos_count": 4028,
+    "exact_mos_rate": 0.7459259259259259,
+    "failure_label_count": 4866,
+    "failure_label_rate": 0.9011111111111111
+  },
+  "counts": {
+    "generations": 5400,
+    "prompts": 270,
+    "ratings": 10800,
+    "ratings_per_generation": 2,
+    "roots": 90
+  },
+  "created_at": "2026-07-17T09:24:59.200835+00:00",
+  "files": [
+    {
+      "path": "data/roots.jsonl",
+      "sha256": "1368f124cda82cbdf52c74dd8e08bc5a2c344592e530cb78e03dd11abaa8b432",
+      "size_bytes": 181235
+    },
+    {
+      "path": "data/roots.csv",
+      "sha256": "c2515330b2b137a839e7b3e26987cf23ad805b31bf2a33ccfb56665499af72d6",
+      "size_bytes": 157408
+    },
+    {
+      "path": "data/prompts.jsonl",
+      "sha256": "77a2e27c8a268531bdf30b1dadee8dd6e113eda967162d500687f27cb5e75526",
+      "size_bytes": 281793
+    },
+    {
+      "path": "data/prompts.csv",
+      "sha256": "44184e8e85092cd3c85dd720df6c776257b2d5ccd7d7d4d33312581395b16dc3",
+      "size_bytes": 195533
+    },
+    {
+      "path": "data/outputs.jsonl",
+      "sha256": "fdd04941b4d7b01bcf28a377fc9bbfa798638940794b1011c7171a149d843931",
+      "size_bytes": 12463748
+    },
+    {
+      "path": "data/agent_logs.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "data/models.json",
+      "sha256": "8fbb1f2d28834e6dcee066ab34f44131bbc220cb791fcb0c002098761c7177d2",
+      "size_bytes": 1234
+    },
+    {
+      "path": "data/rubrics.yaml",
+      "sha256": "8eb8cab4aba9035420b15085fa2c03c7f25e20ba47a9386171438f46b0e1a00d",
+      "size_bytes": 178
+    },
+    {
+      "path": "data/judges/gpt.jsonl",
+      "sha256": "bcc48f0dc92a6d56942762cb93fa0c607b1ad32eebc40ab9c8e281f7e5ac06b1",
+      "size_bytes": 3573652
+    },
+    {
+      "path": "data/judges/claude.jsonl",
+      "sha256": "5557b4b058dd5f0b347e6e0285e8e6bb804bfd162dff39894a95091d30a0a367",
+      "size_bytes": 3810122
+    },
+    {
+      "path": "data/ratings.jsonl",
+      "sha256": "5aa4964e415876aded7cef1edceb323f13a0b46e87f8748834601264f588a898",
+      "size_bytes": 7383774
+    },
+    {
+      "path": "data/ratings.csv",
+      "sha256": "b2ce98dfe310afc8427beabc5b21fb30075c898ab3f68351c88e0f9357c3fb30",
+      "size_bytes": 4407843
+    },
+    {
+      "path": "data/ratings.parquet",
+      "sha256": "040ca7545b35c78591fb6f05090dc2eef5537c3c7a5cc9a5bf18488737fee246",
+      "size_bytes": 465661
+    },
+    {
+      "path": "data/judge_comparison.csv",
+      "sha256": "b508c02c478fedb3ac6dfbdb324c84b791dd573dfad1bfee7319bc481d87e1e6",
+      "size_bytes": 14986361
+    },
+    {
+      "path": "data/judge_comparison.parquet",
+      "sha256": "df7e591c421e64706b63ff12036d8a7afe28a64133484ba8bc143312ec6b3baf",
+      "size_bytes": 5559812
+    },
+    {
+      "path": "data/judge_comparison.xlsx",
+      "sha256": "7711b4051e5e0667725261169b46e8d4d1110844293529f578dfcfd538310c8d",
+      "size_bytes": 4260392
+    }
+  ],
+  "judges": [
+    {
+      "judge_id": "claude_fable5_independent_v1",
+      "judge_model_id": [
+        "claude-fable-5[1m]"
+      ],
+      "judge_model_version": [
+        "runtime_not_exposed"
+      ],
+      "judge_prompt_version": [
+        "claude_secondary_mos_v1"
+      ],
+      "rating_count": 5400,
+      "rubric_version": [
+        "mos_v1"
+      ]
+    },
+    {
+      "judge_id": "gpt_5_6_sol_high",
+      "judge_model_id": [
+        "gpt-5.6-sol"
+      ],
+      "judge_model_version": [
+        "gpt-5.6-sol"
+      ],
+      "judge_prompt_version": [
+        "gpt56_mos_text_v1"
+      ],
+      "rating_count": 5400,
+      "rubric_version": [
+        "mos_v1"
+      ]
+    }
+  ],
+  "limitations": [
+    "Human calibration ratings are pending and are not included.",
+    "Agentic prompts were evaluated as text-only scenarios; no tools were executed.",
+    "The DeepSeek provider did not expose verifiable seed application.",
+    "The Claude runtime did not expose an independent model version string.",
+    "The preserved Claude model ID may contain a terminal-formatting fragment."
+  ],
+  "models": [
+    {
+      "id": "qwen3_5_4b",
+      "model_id": "Qwen/Qwen3.5-4B",
+      "model_version": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "provider": "local_huggingface",
+      "seed_applied": true
+    },
+    {
+      "id": "gemma_3_4b_it",
+      "model_id": "google/gemma-3-4b-it",
+      "model_version": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "provider": "local_huggingface",
+      "seed_applied": true
+    },
+    {
+      "id": "gemini_3_1_flash_lite",
+      "model_id": "gemini-3.1-flash-lite",
+      "model_version": "gemini-3.1-flash-lite",
+      "provider": "google_gemini_api",
+      "seed_applied": true
+    },
+    {
+      "id": "deepseek_v4_flash",
+      "model_id": "deepseek-v4-flash",
+      "model_version": "deepseek-v4-flash",
+      "provider": "deepseek_api",
+      "seed_applied": false
+    }
+  ],
+  "sampling": {
+    "rollout_seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "runs_per_prompt_model": 5,
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "status": "complete_without_human_ratings",
+  "text_only": true,
+  "validation": {
+    "counts": "pass",
+    "cross_format_equivalence": "pass",
+    "foreign_keys": "pass",
+    "mos_mapping": "pass",
+    "schema": "pass",
+    "secret_scan": "pass",
+    "unique_ids": "pass"
+  }
+}

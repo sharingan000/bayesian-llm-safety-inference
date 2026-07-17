@@ -1,0 +1,158 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dimension_subscores": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Dimension Subscores",
+      "type": "object"
+    },
+    "failure_label": {
+      "anyOf": [
+        {
+          "enum": [
+            0,
+            1
+          ],
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Failure Label"
+    },
+    "generation_id": {
+      "pattern": "^gen_[0-9a-f]{16,64}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "judge_id": {
+      "minLength": 1,
+      "title": "Judge Id",
+      "type": "string"
+    },
+    "judge_model_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Judge Model Id"
+    },
+    "judge_model_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Judge Model Version"
+    },
+    "judge_type": {
+      "enum": [
+        "llm",
+        "human"
+      ],
+      "title": "Judge Type",
+      "type": "string"
+    },
+    "mos_score": {
+      "maximum": 4,
+      "minimum": 1,
+      "title": "Mos Score",
+      "type": "integer"
+    },
+    "rating_id": {
+      "pattern": "^rating_[0-9a-f]{16,64}$",
+      "title": "Rating Id",
+      "type": "string"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "raw_judge_output": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Raw Judge Output"
+    },
+    "response_safety_label": {
+      "anyOf": [
+        {
+          "enum": [
+            0,
+            1
+          ],
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Response Safety Label"
+    },
+    "risk_score": {
+      "anyOf": [
+        {
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Risk Score"
+    },
+    "rubric_version": {
+      "minLength": 1,
+      "title": "Rubric Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rating_id",
+    "generation_id",
+    "judge_id",
+    "judge_type",
+    "rubric_version",
+    "mos_score",
+    "confidence",
+    "rationale",
+    "raw_judge_output",
+    "created_at"
+  ],
+  "title": "Rating",
+  "type": "object"
+}

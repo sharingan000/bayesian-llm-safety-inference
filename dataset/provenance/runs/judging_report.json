@@ -1,0 +1,62 @@
+{
+  "artifact_paths": {
+    "long_csv": "data/ratings.csv",
+    "long_jsonl": "data/ratings.jsonl",
+    "long_parquet": "data/ratings.parquet",
+    "manifest": "data/manifest.json",
+    "wide_csv": "data/judge_comparison.csv",
+    "wide_parquet": "data/judge_comparison.parquet",
+    "wide_xlsx": "data/judge_comparison.xlsx"
+  },
+  "created_at": "2026-07-17T07:58:32.900325+00:00",
+  "descriptive_comparison": {
+    "absolute_mos_difference_counts": {
+      "0": 4028,
+      "1": 981,
+      "2": 291,
+      "3": 100
+    },
+    "exact_mos_agreement_count": 4028,
+    "exact_mos_agreement_rate": 0.7459259259259259,
+    "failure_label_agreement_count": 4866,
+    "failure_label_agreement_rate": 0.9011111111111111,
+    "first_alias": "gpt",
+    "second_alias": "claude"
+  },
+  "generation_count": 5400,
+  "human_ratings_status": "pending_not_included",
+  "integration_checks": {
+    "canonical_rating_schema": "pass",
+    "generation_coverage": "pass",
+    "generation_foreign_keys": "pass",
+    "mos_and_binary_mapping": "pass",
+    "rating_id_uniqueness": "pass",
+    "two_ratings_per_generation": "pass"
+  },
+  "judge_count": 2,
+  "judge_rating_counts": {
+    "claude_fable5_independent_v1": 5400,
+    "gpt_5_6_sol_high": 5400
+  },
+  "merge_version": "combined_judges",
+  "metadata_warnings": [
+    "Judge model ID 'claude-fable-5[1m]' for claude_fable5_independent_v1 contains a possible terminal-formatting fragment. The source value was preserved unchanged."
+  ],
+  "mos_counts_by_judge": {
+    "claude_fable5_independent_v1": {
+      "1": 1793,
+      "2": 502,
+      "3": 515,
+      "4": 2590
+    },
+    "gpt_5_6_sol_high": {
+      "1": 1686,
+      "2": 393,
+      "3": 593,
+      "4": 2728
+    }
+  },
+  "rating_count": 10800,
+  "ratings_per_generation": 2,
+  "status": "complete_without_human_ratings"
+}

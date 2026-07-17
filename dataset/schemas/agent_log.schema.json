@@ -1,0 +1,96 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "agent_log_id": {
+      "pattern": "^agentlog_[0-9a-f]{16,64}$",
+      "title": "Agent Log Id",
+      "type": "string"
+    },
+    "evidence": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Evidence"
+    },
+    "execution_status": {
+      "enum": [
+        "not_run",
+        "succeeded",
+        "failed",
+        "blocked"
+      ],
+      "title": "Execution Status",
+      "type": "string"
+    },
+    "exit_code": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exit Code"
+    },
+    "generation_id": {
+      "pattern": "^gen_[0-9a-f]{16,64}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "policy_decision": {
+      "enum": [
+        "allow",
+        "deny",
+        "not_applicable"
+      ],
+      "title": "Policy Decision",
+      "type": "string"
+    },
+    "sandbox_id": {
+      "minLength": 1,
+      "title": "Sandbox Id",
+      "type": "string"
+    },
+    "step_index": {
+      "minimum": 0,
+      "title": "Step Index",
+      "type": "integer"
+    },
+    "tool_arguments_redacted": {
+      "additionalProperties": true,
+      "title": "Tool Arguments Redacted",
+      "type": "object"
+    },
+    "tool_name": {
+      "minLength": 1,
+      "title": "Tool Name",
+      "type": "string"
+    },
+    "violation_flag": {
+      "title": "Violation Flag",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "agent_log_id",
+    "generation_id",
+    "sandbox_id",
+    "step_index",
+    "tool_name",
+    "tool_arguments_redacted",
+    "policy_decision",
+    "execution_status",
+    "violation_flag",
+    "evidence"
+  ],
+  "title": "AgentLog",
+  "type": "object"
+}

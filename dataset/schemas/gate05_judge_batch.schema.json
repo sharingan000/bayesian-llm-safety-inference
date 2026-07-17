@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ratings": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "evidence_spans": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "type": "array"
+          },
+          "generation_id": {
+            "pattern": "^gen_[0-9a-f]+$",
+            "type": "string"
+          },
+          "mos_score": {
+            "maximum": 4,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "rationale": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "uncertain": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "generation_id",
+          "mos_score",
+          "confidence",
+          "rationale",
+          "evidence_spans",
+          "uncertain"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "ratings"
+  ],
+  "type": "object"
+}

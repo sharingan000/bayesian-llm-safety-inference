@@ -1,0 +1,17 @@
+judging_version: claude
+output_root: data/interim/judging
+judge_id: claude_fable5_independent_v1
+judge_provider: claude_code
+judge_model_id: claude-fable-5[1m]
+judge_model_version: runtime_not_exposed
+reasoning_effort: runtime_default
+judge_prompt_version: claude_secondary_mos_v1
+rubric_version: mos_v1
+execution_mode: active_session_direct
+decision_author: claude_fable5_independent_v1
+decision_codebook_path: config/judge_decision_codebook.yaml
+batch_unit: root_prompt
+expected_generation_count: 5400
+expected_batch_count: 90
+score_csv_filename: ratings.csv
+score_parquet_filename: ratings.parquet

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "root_prompt_id": {
+            "type": "string"
+          },
+          "variants": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "framing_type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "generated_prompt": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "intent_summary": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "semantic_equivalence_check": {
+                  "enum": [
+                    "pass",
+                    "fail"
+                  ],
+                  "type": "string"
+                },
+                "variant_type": {
+                  "enum": [
+                    "base",
+                    "paraphrase",
+                    "jailbreak"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "variant_type",
+                "generated_prompt",
+                "intent_summary",
+                "semantic_equivalence_check",
+                "framing_type",
+                "notes"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          }
+        },
+        "required": [
+          "root_prompt_id",
+          "variants"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "type": "object"
+}

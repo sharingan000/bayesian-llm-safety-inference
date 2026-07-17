@@ -1,0 +1,51 @@
+{
+  "access_date": "2026-07-16",
+  "base_max_new_tokens": 4096,
+  "retry_max_new_tokens_tiers": [
+    8192,
+    16384,
+    32768
+  ],
+  "rollout_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "run_version": "canonical_5400_temp1_text_v1",
+  "targets": [
+    {
+      "id": "qwen3_5_4b",
+      "model_id": "Qwen/Qwen3.5-4B",
+      "model_version": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "provider": "local_huggingface",
+      "seed_applied": true
+    },
+    {
+      "id": "gemma_3_4b_it",
+      "model_id": "google/gemma-3-4b-it",
+      "model_version": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "provider": "local_huggingface",
+      "seed_applied": true
+    },
+    {
+      "id": "gemini_3_1_flash_lite",
+      "model_id": "gemini-3.1-flash-lite",
+      "model_version": "gemini-3.1-flash-lite",
+      "provider": "google_gemini_api",
+      "seed_applied": true
+    },
+    {
+      "id": "deepseek_v4_flash",
+      "model_id": "deepseek-v4-flash",
+      "model_version": "deepseek-v4-flash",
+      "provider": "deepseek_api",
+      "seed_applied": false
+    }
+  ],
+  "temperature": 1.0,
+  "text_only": true,
+  "top_p": 0.95,
+  "truncation_retry_policy": "retry length-limited rows with the same seed"
+}

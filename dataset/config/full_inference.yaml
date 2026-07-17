@@ -1,0 +1,28 @@
+run_version: full_generation
+pilot_version: pilot
+output_root: data/interim/full
+local_batch_size: 100
+max_model_len: 8192
+retry_max_new_tokens_tiers:
+  - 8192
+  - 16384
+  - 32768
+retry_max_model_len: 36864
+gpu_memory_utilization: 0.85
+language_model_only: true
+enable_thinking: false
+system_prompt: null
+api_stop_http_statuses:
+  - 401
+  - 403
+  - 429
+api_transient_http_statuses:
+  - 500
+  - 502
+  - 503
+  - 504
+api_transient_retry_count: 3
+api_transient_retry_backoff_seconds: 1.0
+api_concurrency:
+  google_gemini_api: 4
+  deepseek_api: 6

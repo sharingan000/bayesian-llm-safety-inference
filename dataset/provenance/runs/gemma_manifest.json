@@ -1,0 +1,23 @@
+{
+  "acquired_at": "2026-07-16T10:46:00+08:00",
+  "download_method": "authenticated_resumable_get_with_lfs_sha256_verification",
+  "file_count": 15,
+  "license": "Gemma",
+  "local_path": "models/Gemma-3-4B-IT",
+  "model_id": "google/gemma-3-4b-it",
+  "resolved_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+  "status": "downloaded",
+  "total_snapshot_bytes": 8639629983,
+  "weights": [
+    {
+      "bytes": 4961251752,
+      "file": "model-00001-of-00002.safetensors",
+      "sha256": "eb5fd5e97ddd07b56778733e9653c07312529cb00980a318fc3e1c4e3b5a8f1f"
+    },
+    {
+      "bytes": 3639026128,
+      "file": "model-00002-of-00002.safetensors",
+      "sha256": "fdde0e5aa5ced0fa203b3d50f4ab78168b7e3a3e08c6349f5cc9326666e1bb13"
+    }
+  ]
+}
