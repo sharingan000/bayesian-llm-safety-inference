@@ -176,6 +176,7 @@ source provenance used for the released selection.
 git clone https://github.com/sharingan000/bayesian-llm-safety-inference.git
 cd bayesian-llm-safety-inference/dataset
 
+sudo apt-get update && sudo apt-get install --yes bubblewrap
 conda create -n llm-safety-dataset python=3.11 pip -y
 conda run -n llm-safety-dataset pip install -r requirements.txt
 conda run -n llm-safety-dataset pip install -e .
