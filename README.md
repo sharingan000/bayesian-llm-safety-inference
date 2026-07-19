@@ -4,7 +4,6 @@
 [![Status](https://img.shields.io/badge/Status-Dataset_Available-green.svg)](#-dataset)
 [![License](https://img.shields.io/badge/Code_License-MIT-black.svg)](LICENSE)
 
-**Event:** SMILES 2026 Summer School
 
 > **About:** This repository is set up for a project to be developed during the **SMILES 2026 Summer School**. Code and datasets will be published here as the project progresses.
 
