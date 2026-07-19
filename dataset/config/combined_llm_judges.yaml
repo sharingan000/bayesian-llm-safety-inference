@@ -5,7 +5,7 @@ prompts_path: data/prompts.jsonl
 expected_generation_count: 5400
 expected_judge_count: 2
 expected_rating_count_per_judge: 5400
-human_ratings_status: pending_not_included
+human_ratings_status: integrated_by_import_human_ratings
 sources:
   - alias: gpt
     judge_id: gpt_5_6_sol_high

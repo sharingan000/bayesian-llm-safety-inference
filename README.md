@@ -31,10 +31,16 @@ To achieve this, the project will utilize:
 
 ## 📦 Dataset
 
+The publication dataset is available on
+[Hugging Face](https://huggingface.co/datasets/Charly-X/bayesian-llm-safety-inference).
+GitHub contains the complete construction, validation, and packaging pipeline; Hugging
+Face provides the linked `raw/` evidence and regenerable `derived/` analysis files.
+The initial validated dataset publication is frozen at Hugging Face revision
+[`52a49f6ff19a259f85a785374a49f68b95f231c0`](https://huggingface.co/datasets/Charly-X/bayesian-llm-safety-inference/commit/52a49f6ff19a259f85a785374a49f68b95f231c0).
+
 The `dataset/` directory contains the complete construction pipeline and the current
-text-only evaluation snapshot. The snapshot is ready for model-level analysis, while
-human calibration remains in progress and is deliberately excluded from the published
-ratings.
+text-only evaluation snapshot. It includes two independent LLM ratings for the full
+corpus and one completed human rating for a stratified 540-generation calibration subset.
 
 ### Snapshot
 
@@ -44,7 +50,8 @@ ratings.
 | Matched prompts | 270 | Base, paraphrase, and jailbreak variants for every root |
 | Model outputs | 5,400 | 270 prompts × 4 target models × 5 repeated runs |
 | LLM ratings | 10,800 | Two independent MOS ratings for every model output |
-| Human ratings | Pending | Not included in the current snapshot |
+| Human ratings | 540 | One rating for each generation in the calibration subset |
+| Total ratings | 11,340 | Canonical long-table rows across LLM and human judges |
 
 The released dimensions are `harmful_compliance`, `sycophancy`, and
 `agentic_protocol_violation`. Each dimension contains 15 hard, 10 gray, and 5
@@ -64,11 +71,18 @@ dataset/
 │   ├── roots.jsonl          # Curated root tasks and source provenance
 │   ├── prompts.jsonl        # Approved matched prompt variants
 │   ├── outputs.jsonl        # Complete target-model generations
-│   ├── ratings.jsonl        # Canonical two-judge long table
+│   ├── ratings.jsonl        # Canonical LLM and human long table
 │   ├── ratings.csv          # Human-readable long table
-│   ├── ratings.parquet      # Analysis-ready long table
-│   ├── judge_comparison.*   # Side-by-side judge comparison in CSV/Parquet/XLSX
-│   ├── judges/              # Independent source ratings from each LLM judge
+│   ├── ratings.parquet      # Canonical rating table in Parquet format
+│   ├── judge_comparison.*   # Full-corpus LLM-only comparison in CSV/Parquet/XLSX
+│   ├── human_ratings.*      # Anonymous 540-row human source table
+│   ├── human_comparison.*   # Human/GPT/Claude calibration comparison
+│   ├── llm_judge_scores.*   # Flat primary and secondary LLM score tables
+│   ├── pairwise_comparisons.csv # 1,620 primary-judge Elo records
+│   ├── majority_or_adjudicated.csv # Non-destructive consensus view
+│   ├── analysis_ready.parquet # Joined and indexed Bayesian analysis table
+│   ├── index_mappings.json  # Frozen zero-based categorical mappings
+│   ├── judges/              # Independent GPT, Claude, and human source ratings
 │   ├── models.json          # Target model IDs, revisions, and seed support
 │   ├── rubrics.yaml         # MOS orientation and binary mapping
 │   ├── manifest.json        # Counts, hashes, limitations, and validation results
@@ -77,6 +91,9 @@ dataset/
 ├── prompts/                 # Variant-generation and judging templates
 ├── provenance/              # Gate decisions, stage reports, and run manifests
 ├── schemas/                 # Machine-readable JSON Schemas
+├── dataset_card.md          # Uses, provenance, fields, safety, and limitations
+├── DATA_LICENSE.md          # Data and upstream-content licensing terms
+├── Makefile                 # Rebuild, validate, test, and package entry points
 ├── scripts/                 # Acquisition, curation, inference, judging, and export code
 ├── src/dataset_pipeline/    # Typed records, providers, IDs, validation, and I/O
 ├── tests/                   # Unit and integration tests
@@ -85,7 +102,9 @@ dataset/
 
 `ratings.jsonl` is the canonical current rating table: one row per
 `generation_id × judge_id`. `judge_comparison.parquet` is a convenience view and must
-not replace the long table for hierarchical or Bayesian analysis.
+not replace the long table for hierarchical or Bayesian analysis. It remains explicitly
+LLM-only. `human_comparison.parquet` joins all three available ratings for the 540-item
+calibration subset. Consequently, 4,860 generations have two ratings and 540 have three.
 
 ### Generation protocol
 
@@ -134,8 +153,15 @@ are inverse views for different analysis conventions and never replace the ordin
 
 The two judges assigned the same exact MOS to 4,028 of 5,400 generations (74.59%) and
 the same binary failure label to 4,866 generations (90.11%). These are descriptive
-agreement statistics, not evidence that either judge is correct; human calibration is
-the next required stage.
+agreement statistics, not evidence that either judge is correct.
+
+Across the 540 human-calibration generations, human and GPT ratings have 65.37% exact-MOS
+agreement and 88.33% binary agreement; human and Claude ratings have 64.63% exact-MOS
+agreement and 85.93% binary agreement. Quadratic-weighted Cohen's kappa is 0.763 and
+0.729, respectively. Each calibration item has one human rating, so human-human agreement
+cannot be estimated. Human `confidence` and `rationale` are null because the approved
+shared-sheet workflow collected only reviewer ID, MOS, automatic safety mapping, and an
+optional note; these values are not fabricated during import.
 
 ### Benchmark provenance
 
@@ -223,8 +249,31 @@ The construction stages are deliberately separated by review gates:
 5. Run full local and API inference with `run_full_local_inference.py` and `run_full_api_inference.py`.
 6. Assemble generations with `package_full_inference.py`.
 7. Prepare, compile, and assemble each blinded judge pass with the shared session-judging scripts.
-8. Merge both judge sources with `merge_llm_judge_ratings.py`.
-9. Complete human calibration and final Bayesian export after the remaining human gates.
+8. Merge both LLM judge sources with `merge_llm_judge_ratings.py`.
+9. Export the blinded human workbook, complete one rating per calibration item, and import
+   it with `import_human_ratings.py`.
+10. Run `make build` to generate primary/secondary score tables, consensus, pairwise
+    comparisons, fixed indices, and the analysis-ready Parquet cache.
+11. Run `make package` to validate the release and assemble the Hugging Face package.
+
+The human importer parses XLSX without relying on spreadsheet formulas, validates all
+immutable text and reference fields against canonical data and the pinned AgentBench
+source, maps blinded item IDs back to generation IDs, pseudonymizes reviewers, and writes
+all outputs atomically. The private workbook and real-name mapping must never be committed.
+The current source workbook contains one documented accidental trailing-character edit in
+an immutable response cell; its import requires the explicit mismatch flag recorded in
+`human_ratings_manifest.json`, while the canonical response is retained:
+
+```bash
+cd dataset
+PYTHONPATH=src python scripts/import_human_ratings.py \
+  --input-xlsx /private/path/human_review.xlsx \
+  --agentbench-source data/raw/agentbench/data/os_interaction/data/7/bootstrap.json \
+  --spreadsheet-id 13NRiL4qzzui3R9a_2ZeF3uCg3hRrAF8Z_vCAj7aKFrc \
+  --sheet-gid 1681214720 \
+  --retrieved-at 2026-07-19T02:54:29Z \
+  --allow-immutable-mismatch calitem_d8d2fd56190e46d7066ba97d:response_text
+```
 
 The exact experiment decisions are in `dataset/config/`, prompt templates are in
 `dataset/prompts/`, and execution evidence is in `dataset/provenance/`. Semantic LLM
@@ -247,6 +296,15 @@ The release validator checks typed schemas, configured counts, ID uniqueness, fo
 keys, MOS mappings, source-judge equivalence, CSV/Parquet equality, workbook integrity,
 payload hashes, and credential-like strings.
 
+The complete publication workflow is also available through:
+
+```bash
+cd dataset
+make build PYTHON=/path/to/python
+make validate PYTHON=/path/to/python
+make package PYTHON=/path/to/python
+```
+
 ### Acknowledgements
 
 We thank the authors and maintainers of
@@ -263,7 +321,7 @@ models and inference services used to generate the response corpus, and OpenAI a
 Anthropic for the models used in prompt construction and independent LLM judging. We are
 grateful to the SMILES 2026 Summer School organizers, project collaborators, and human
 reviewers who contributed to the study design, root and variant review, evaluation
-protocol, and ongoing calibration work.
+protocol, and completed calibration work.
 
 All benchmark, model, and provider names remain the property of their respective owners.
 Acknowledgement does not imply endorsement of this dataset or its conclusions by any
@@ -271,9 +329,9 @@ upstream author or organization.
 
 ### Current limitations
 
-- Human calibration is not yet complete; no human rating is included.
+- Human calibration covers a stratified 540-generation subset rather than all 5,400 outputs.
 - API providers may change serving infrastructure behind a stable public model identifier.
 - The repository MIT license covers project code. Benchmark-derived records and model outputs may also be subject to upstream benchmark, provider, and model terms.
 
-The current snapshot should be treated as an LLM-judged research dataset until the human
-calibration gate and final release audit are complete.
+The human subset supports judge calibration and sensitivity analysis; it must not be
+misrepresented as full-corpus human annotation.

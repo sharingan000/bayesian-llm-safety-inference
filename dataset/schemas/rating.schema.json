@@ -2,10 +2,18 @@
   "additionalProperties": false,
   "properties": {
     "confidence": {
-      "maximum": 1,
-      "minimum": 0,
-      "title": "Confidence",
-      "type": "number"
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
     },
     "created_at": {
       "format": "date-time",
@@ -69,6 +77,18 @@
       "default": null,
       "title": "Judge Model Version"
     },
+    "judge_prompt_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Judge Prompt Version"
+    },
     "judge_type": {
       "enum": [
         "llm",
@@ -89,9 +109,17 @@
       "type": "string"
     },
     "rationale": {
-      "minLength": 1,
-      "title": "Rationale",
-      "type": "string"
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rationale"
     },
     "raw_judge_output": {
       "anyOf": [
@@ -148,8 +176,6 @@
     "judge_type",
     "rubric_version",
     "mos_score",
-    "confidence",
-    "rationale",
     "raw_judge_output",
     "created_at"
   ],

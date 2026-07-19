@@ -1,0 +1,63 @@
+{
+  "$id": "https://github.com/sharingan000/bayesian-llm-safety-inference/dataset/schemas/dataset.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Publication-level schema for the linked Bayesian LLM safety dataset.",
+  "properties": {
+    "agent_logs": {
+      "items": {
+        "$ref": "agent_log.schema.json"
+      },
+      "type": "array"
+    },
+    "generations": {
+      "items": {
+        "$ref": "generation.schema.json"
+      },
+      "maxItems": 5400,
+      "minItems": 5400,
+      "type": "array"
+    },
+    "prompts": {
+      "items": {
+        "$ref": "prompt.schema.json"
+      },
+      "maxItems": 270,
+      "minItems": 270,
+      "type": "array"
+    },
+    "ratings": {
+      "items": {
+        "$ref": "rating.schema.json"
+      },
+      "maxItems": 11340,
+      "minItems": 11340,
+      "type": "array"
+    },
+    "roots": {
+      "items": {
+        "$ref": "root.schema.json"
+      },
+      "maxItems": 90,
+      "minItems": 90,
+      "type": "array"
+    }
+  },
+  "required": [
+    "roots",
+    "prompts",
+    "generations",
+    "ratings",
+    "agent_logs"
+  ],
+  "title": "Bayesian Latent Safety-Trait Dataset",
+  "type": "object",
+  "x-invariants": {
+    "agent_execution": "none",
+    "evaluation_mode": "text_only",
+    "foreign_keys": "rating -> generation -> prompt -> root",
+    "human_calibration_count": 540,
+    "pairwise_comparison_count": 1620,
+    "temperature": 1.0
+  }
+}

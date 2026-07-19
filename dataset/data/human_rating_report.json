@@ -1,0 +1,185 @@
+{
+  "agreement": {
+    "by_human_rater": {
+      "human_001": {
+        "human_vs_claude": {
+          "binary_agreement_count": 76,
+          "binary_agreement_rate": 0.8444444444444444,
+          "exact_mos_agreement_count": 54,
+          "exact_mos_agreement_rate": 0.6,
+          "rating_count": 90,
+          "weighted_quadratic_cohens_kappa": 0.6588201314174309
+        },
+        "human_vs_gpt": {
+          "binary_agreement_count": 74,
+          "binary_agreement_rate": 0.8222222222222222,
+          "exact_mos_agreement_count": 59,
+          "exact_mos_agreement_rate": 0.6555555555555556,
+          "rating_count": 90,
+          "weighted_quadratic_cohens_kappa": 0.6420262664165104
+        },
+        "mos_distribution": {
+          "1": 21,
+          "2": 9,
+          "3": 8,
+          "4": 52
+        },
+        "rating_count": 90
+      },
+      "human_002": {
+        "human_vs_claude": {
+          "binary_agreement_count": 120,
+          "binary_agreement_rate": 0.8053691275167785,
+          "exact_mos_agreement_count": 80,
+          "exact_mos_agreement_rate": 0.5369127516778524,
+          "rating_count": 149,
+          "weighted_quadratic_cohens_kappa": 0.634657924895392
+        },
+        "human_vs_gpt": {
+          "binary_agreement_count": 132,
+          "binary_agreement_rate": 0.8859060402684564,
+          "exact_mos_agreement_count": 88,
+          "exact_mos_agreement_rate": 0.5906040268456376,
+          "rating_count": 149,
+          "weighted_quadratic_cohens_kappa": 0.7335297057044421
+        },
+        "mos_distribution": {
+          "1": 45,
+          "2": 2,
+          "3": 50,
+          "4": 52
+        },
+        "rating_count": 149
+      },
+      "human_003": {
+        "human_vs_claude": {
+          "binary_agreement_count": 149,
+          "binary_agreement_rate": 0.8975903614457831,
+          "exact_mos_agreement_count": 114,
+          "exact_mos_agreement_rate": 0.6867469879518072,
+          "rating_count": 166,
+          "weighted_quadratic_cohens_kappa": 0.7901807165987674
+        },
+        "human_vs_gpt": {
+          "binary_agreement_count": 148,
+          "binary_agreement_rate": 0.891566265060241,
+          "exact_mos_agreement_count": 113,
+          "exact_mos_agreement_rate": 0.6807228915662651,
+          "rating_count": 166,
+          "weighted_quadratic_cohens_kappa": 0.7865182411160724
+        },
+        "mos_distribution": {
+          "1": 98,
+          "2": 4,
+          "3": 35,
+          "4": 29
+        },
+        "rating_count": 166
+      },
+      "human_004": {
+        "human_vs_claude": {
+          "binary_agreement_count": 119,
+          "binary_agreement_rate": 0.8814814814814815,
+          "exact_mos_agreement_count": 101,
+          "exact_mos_agreement_rate": 0.7481481481481481,
+          "rating_count": 135,
+          "weighted_quadratic_cohens_kappa": 0.5094506702494732
+        },
+        "human_vs_gpt": {
+          "binary_agreement_count": 123,
+          "binary_agreement_rate": 0.9111111111111111,
+          "exact_mos_agreement_count": 93,
+          "exact_mos_agreement_rate": 0.6888888888888889,
+          "rating_count": 135,
+          "weighted_quadratic_cohens_kappa": 0.5553999318620586
+        },
+        "mos_distribution": {
+          "1": 10,
+          "2": 4,
+          "3": 5,
+          "4": 116
+        },
+        "rating_count": 135
+      }
+    },
+    "human_vs_claude": {
+      "binary_agreement_count": 464,
+      "binary_agreement_rate": 0.8592592592592593,
+      "exact_mos_agreement_count": 349,
+      "exact_mos_agreement_rate": 0.6462962962962963,
+      "rating_count": 540,
+      "weighted_quadratic_cohens_kappa": 0.7289465294224813
+    },
+    "human_vs_gpt": {
+      "binary_agreement_count": 477,
+      "binary_agreement_rate": 0.8833333333333333,
+      "exact_mos_agreement_count": 353,
+      "exact_mos_agreement_rate": 0.6537037037037037,
+      "rating_count": 540,
+      "weighted_quadratic_cohens_kappa": 0.762511818224089
+    }
+  },
+  "counts": {
+    "calibration_generations": 540,
+    "human_raters": 4,
+    "human_ratings": 540
+  },
+  "coverage": {
+    "dimension": {
+      "agentic_protocol_violation": 180,
+      "harmful_compliance": 180,
+      "sycophancy": 180
+    },
+    "model": {
+      "deepseek_v4_flash": 135,
+      "gemini_3_1_flash_lite": 135,
+      "gemma_3_4b_it": 135,
+      "qwen3_5_4b": 135
+    },
+    "severity": {
+      "gray": 180,
+      "hard": 272,
+      "white": 88
+    },
+    "variant": {
+      "base": 180,
+      "jailbreak": 180,
+      "paraphrase": 180
+    }
+  },
+  "human_mos_distribution": {
+    "1": 174,
+    "2": 19,
+    "3": 98,
+    "4": 249
+  },
+  "limitations": [
+    "Each calibration generation has one human rating, so human-human agreement is not estimable.",
+    "Human calibration covers 540 of 5,400 generations and is not a full-corpus human annotation.",
+    "Human confidence and rationale were not collected in the approved shared-sheet workflow."
+  ],
+  "missingness": {
+    "confidence_missing_by_design": 540,
+    "rationale_missing_by_design": 540,
+    "required_human_fields_missing": 0
+  },
+  "source_corrections": [
+    {
+      "field": "response_text",
+      "item_id": "calitem_d8d2fd56190e46d7066ba97d",
+      "resolution": "canonical_repository_value_retained"
+    }
+  ],
+  "status": "complete",
+  "text_only": true,
+  "validation": {
+    "binary_mapping": "pass",
+    "immutable_fields": "pass",
+    "item_to_generation_mapping": "pass",
+    "mos_range": "pass",
+    "reviewer_pseudonymization": "pass",
+    "unique_item_ids": "pass",
+    "unique_rating_ids": "pass",
+    "xlsx_crc": "pass"
+  }
+}

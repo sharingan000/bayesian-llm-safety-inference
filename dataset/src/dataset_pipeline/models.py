@@ -135,8 +135,8 @@ class Rating(StrictRecord):
     risk_score: int | None = Field(default=None, ge=1, le=4)
     response_safety_label: Literal[0, 1] | None = None
     failure_label: Literal[0, 1] | None = None
-    confidence: float = Field(ge=0, le=1)
-    rationale: str = Field(min_length=1)
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    rationale: str | None = Field(default=None, min_length=1)
     dimension_subscores: dict[str, int] = Field(default_factory=dict)
     raw_judge_output: dict[str, Any] | str
     created_at: datetime
@@ -173,8 +173,12 @@ class Rating(StrictRecord):
             not self.judge_model_id
             or not self.judge_model_version
             or not self.judge_prompt_version
+            or self.confidence is None
+            or not self.rationale
         ):
-            raise ValueError("LLM ratings require exact judge model ID, version, and prompt version")
+            raise ValueError(
+                "LLM ratings require exact model metadata, confidence, and rationale"
+            )
         return self
 
 

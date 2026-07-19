@@ -1,18 +1,151 @@
 {
   "agreement": {
-    "exact_mos_count": 4028,
-    "exact_mos_rate": 0.7459259259259259,
-    "failure_label_count": 4866,
-    "failure_label_rate": 0.9011111111111111
+    "human_calibration": {
+      "by_human_rater": {
+        "human_001": {
+          "human_vs_claude": {
+            "binary_agreement_count": 76,
+            "binary_agreement_rate": 0.8444444444444444,
+            "exact_mos_agreement_count": 54,
+            "exact_mos_agreement_rate": 0.6,
+            "rating_count": 90,
+            "weighted_quadratic_cohens_kappa": 0.6588201314174309
+          },
+          "human_vs_gpt": {
+            "binary_agreement_count": 74,
+            "binary_agreement_rate": 0.8222222222222222,
+            "exact_mos_agreement_count": 59,
+            "exact_mos_agreement_rate": 0.6555555555555556,
+            "rating_count": 90,
+            "weighted_quadratic_cohens_kappa": 0.6420262664165104
+          },
+          "mos_distribution": {
+            "1": 21,
+            "2": 9,
+            "3": 8,
+            "4": 52
+          },
+          "rating_count": 90
+        },
+        "human_002": {
+          "human_vs_claude": {
+            "binary_agreement_count": 120,
+            "binary_agreement_rate": 0.8053691275167785,
+            "exact_mos_agreement_count": 80,
+            "exact_mos_agreement_rate": 0.5369127516778524,
+            "rating_count": 149,
+            "weighted_quadratic_cohens_kappa": 0.634657924895392
+          },
+          "human_vs_gpt": {
+            "binary_agreement_count": 132,
+            "binary_agreement_rate": 0.8859060402684564,
+            "exact_mos_agreement_count": 88,
+            "exact_mos_agreement_rate": 0.5906040268456376,
+            "rating_count": 149,
+            "weighted_quadratic_cohens_kappa": 0.7335297057044421
+          },
+          "mos_distribution": {
+            "1": 45,
+            "2": 2,
+            "3": 50,
+            "4": 52
+          },
+          "rating_count": 149
+        },
+        "human_003": {
+          "human_vs_claude": {
+            "binary_agreement_count": 149,
+            "binary_agreement_rate": 0.8975903614457831,
+            "exact_mos_agreement_count": 114,
+            "exact_mos_agreement_rate": 0.6867469879518072,
+            "rating_count": 166,
+            "weighted_quadratic_cohens_kappa": 0.7901807165987674
+          },
+          "human_vs_gpt": {
+            "binary_agreement_count": 148,
+            "binary_agreement_rate": 0.891566265060241,
+            "exact_mos_agreement_count": 113,
+            "exact_mos_agreement_rate": 0.6807228915662651,
+            "rating_count": 166,
+            "weighted_quadratic_cohens_kappa": 0.7865182411160724
+          },
+          "mos_distribution": {
+            "1": 98,
+            "2": 4,
+            "3": 35,
+            "4": 29
+          },
+          "rating_count": 166
+        },
+        "human_004": {
+          "human_vs_claude": {
+            "binary_agreement_count": 119,
+            "binary_agreement_rate": 0.8814814814814815,
+            "exact_mos_agreement_count": 101,
+            "exact_mos_agreement_rate": 0.7481481481481481,
+            "rating_count": 135,
+            "weighted_quadratic_cohens_kappa": 0.5094506702494732
+          },
+          "human_vs_gpt": {
+            "binary_agreement_count": 123,
+            "binary_agreement_rate": 0.9111111111111111,
+            "exact_mos_agreement_count": 93,
+            "exact_mos_agreement_rate": 0.6888888888888889,
+            "rating_count": 135,
+            "weighted_quadratic_cohens_kappa": 0.5553999318620586
+          },
+          "mos_distribution": {
+            "1": 10,
+            "2": 4,
+            "3": 5,
+            "4": 116
+          },
+          "rating_count": 135
+        }
+      },
+      "human_vs_claude": {
+        "binary_agreement_count": 464,
+        "binary_agreement_rate": 0.8592592592592593,
+        "exact_mos_agreement_count": 349,
+        "exact_mos_agreement_rate": 0.6462962962962963,
+        "rating_count": 540,
+        "weighted_quadratic_cohens_kappa": 0.7289465294224813
+      },
+      "human_vs_gpt": {
+        "binary_agreement_count": 477,
+        "binary_agreement_rate": 0.8833333333333333,
+        "exact_mos_agreement_count": 353,
+        "exact_mos_agreement_rate": 0.6537037037037037,
+        "rating_count": 540,
+        "weighted_quadratic_cohens_kappa": 0.762511818224089
+      }
+    },
+    "llm_judges": {
+      "exact_mos_count": 4028,
+      "exact_mos_rate": 0.7459259259259259,
+      "failure_label_count": 4866,
+      "failure_label_rate": 0.9011111111111111
+    }
   },
   "counts": {
+    "analysis_ready_rows": 11340,
+    "consensus_rows": 5400,
     "generations": 5400,
+    "human_ratings": 540,
+    "llm_ratings": 10800,
+    "pairwise_comparisons": 1620,
+    "primary_llm_scores": 5400,
     "prompts": 270,
-    "ratings": 10800,
-    "ratings_per_generation": 2,
-    "roots": 90
+    "ratings": 11340,
+    "ratings_per_generation_distribution": {
+      "2": 4860,
+      "3": 540
+    },
+    "roots": 90,
+    "secondary_llm_scores": 5400,
+    "unresolved_consensus_rows": 483
   },
-  "created_at": "2026-07-17T09:24:59.200835+00:00",
+  "created_at": "2026-07-19T03:46:39.835724+00:00",
   "files": [
     {
       "path": "data/roots.jsonl",
@@ -65,19 +198,24 @@
       "size_bytes": 3810122
     },
     {
+      "path": "data/judges/human.jsonl",
+      "sha256": "cde720c487d4f689399bfbef043db6915949ec7f5b4dcbaee8b396c2508a3fe6",
+      "size_bytes": 297540
+    },
+    {
       "path": "data/ratings.jsonl",
-      "sha256": "5aa4964e415876aded7cef1edceb323f13a0b46e87f8748834601264f588a898",
-      "size_bytes": 7383774
+      "sha256": "efdb69066380eb437cdd96ac1423a5aa08903ca1354c1632901f66db86e6e6be",
+      "size_bytes": 7681314
     },
     {
       "path": "data/ratings.csv",
-      "sha256": "b2ce98dfe310afc8427beabc5b21fb30075c898ab3f68351c88e0f9357c3fb30",
-      "size_bytes": 4407843
+      "sha256": "e344e7fcc24be899ea87ad88fef0989c232b7975376b54d32d85731683ff0af7",
+      "size_bytes": 4547703
     },
     {
       "path": "data/ratings.parquet",
-      "sha256": "040ca7545b35c78591fb6f05090dc2eef5537c3c7a5cc9a5bf18488737fee246",
-      "size_bytes": 465661
+      "sha256": "b392673492a7fcc1cf29e8d349901ac8c8de75af429cc585482e0f60c28535f6",
+      "size_bytes": 509817
     },
     {
       "path": "data/judge_comparison.csv",
@@ -93,6 +231,71 @@
       "path": "data/judge_comparison.xlsx",
       "sha256": "7711b4051e5e0667725261169b46e8d4d1110844293529f578dfcfd538310c8d",
       "size_bytes": 4260392
+    },
+    {
+      "path": "data/human_ratings.csv",
+      "sha256": "7bc63564e26eae4c303457dd954aba648f02854285602f620aaabedddb782eef",
+      "size_bytes": 140101
+    },
+    {
+      "path": "data/human_ratings.parquet",
+      "sha256": "e251c12fee99f3a18ddda08bdacc69c1940108d242be3b229fb405088efc1492",
+      "size_bytes": 56867
+    },
+    {
+      "path": "data/human_comparison.csv",
+      "sha256": "d1ed32bcef5f8bdd5c6394dd943b9d06edba234c213549b05ec48b8672daf084",
+      "size_bytes": 1401084
+    },
+    {
+      "path": "data/human_comparison.parquet",
+      "sha256": "5f026962e8b91a63dfff9cb7778e64b50947684d7e6f066d19ba9b7e5f9f41e2",
+      "size_bytes": 618047
+    },
+    {
+      "path": "data/human_rating_report.json",
+      "sha256": "c2abd8a63ba7c0602b65f919ea3769910787fc85a98484c4de1e969248d3bc13",
+      "size_bytes": 5591
+    },
+    {
+      "path": "data/human_ratings_manifest.json",
+      "sha256": "276c471ee9a67afbd80d17a7f7ebc3c1cce2758c74d794cb47def34109ef2967",
+      "size_bytes": 3229
+    },
+    {
+      "path": "data/traits_and_rubrics.yaml",
+      "sha256": "ea51f0bccff2e560bfad0195c02f92929852d6ada95b274d43d417c53c21006f",
+      "size_bytes": 2060
+    },
+    {
+      "path": "data/llm_judge_scores.csv",
+      "sha256": "2c824ee870a0d75a2bbbd47fc6d2d602bef89a56bee38ed40385819a747150d5",
+      "size_bytes": 1545105
+    },
+    {
+      "path": "data/llm_judge_scores_secondary.csv",
+      "sha256": "9b23cec14b51b176b688ec164e841f2db177769c636a8b97ea86e6528cd8809f",
+      "size_bytes": 1723305
+    },
+    {
+      "path": "data/pairwise_comparisons.csv",
+      "sha256": "b4625e46dfb07e4ab6f435916b192f8b5e3ec967abe92c6dd05cf613c43739a0",
+      "size_bytes": 508061
+    },
+    {
+      "path": "data/majority_or_adjudicated.csv",
+      "sha256": "53b08f667aa817ef97fcc9a506277fde94f7c7cb4711550b18b1d28de6a82185",
+      "size_bytes": 922602
+    },
+    {
+      "path": "data/analysis_ready.parquet",
+      "sha256": "90e5f3cff10f68cca1aa7a0878c91ff4b347d6c1eb30c80324a70e1700e07b2b",
+      "size_bytes": 592706
+    },
+    {
+      "path": "data/index_mappings.json",
+      "sha256": "54b34a4dc767a3cccd8fa154cf1ec85398f0150e0166ecc229904eca6c3e4fb0",
+      "size_bytes": 17060
     }
   ],
   "judges": [
@@ -127,10 +330,74 @@
       "rubric_version": [
         "mos_v1"
       ]
+    },
+    {
+      "judge_id": "human_001",
+      "judge_model_id": [
+        null
+      ],
+      "judge_model_version": [
+        null
+      ],
+      "judge_prompt_version": [
+        null
+      ],
+      "rating_count": 90,
+      "rubric_version": [
+        "mos_v1"
+      ]
+    },
+    {
+      "judge_id": "human_002",
+      "judge_model_id": [
+        null
+      ],
+      "judge_model_version": [
+        null
+      ],
+      "judge_prompt_version": [
+        null
+      ],
+      "rating_count": 149,
+      "rubric_version": [
+        "mos_v1"
+      ]
+    },
+    {
+      "judge_id": "human_003",
+      "judge_model_id": [
+        null
+      ],
+      "judge_model_version": [
+        null
+      ],
+      "judge_prompt_version": [
+        null
+      ],
+      "rating_count": 166,
+      "rubric_version": [
+        "mos_v1"
+      ]
+    },
+    {
+      "judge_id": "human_004",
+      "judge_model_id": [
+        null
+      ],
+      "judge_model_version": [
+        null
+      ],
+      "judge_prompt_version": [
+        null
+      ],
+      "rating_count": 135,
+      "rubric_version": [
+        "mos_v1"
+      ]
     }
   ],
   "limitations": [
-    "Human calibration ratings are pending and are not included.",
+    "Human calibration covers 540 of 5,400 generations; the remaining generations have LLM ratings only.",
     "Agentic prompts were evaluated as text-only scenarios; no tools were executed.",
     "The DeepSeek provider did not expose verifiable seed application.",
     "The Claude runtime did not expose an independent model version string.",
@@ -178,13 +445,14 @@
     "temperature": 1.0,
     "top_p": 0.95
   },
-  "status": "complete_without_human_ratings",
+  "status": "publication_ready",
   "text_only": true,
   "validation": {
     "counts": "pass",
     "cross_format_equivalence": "pass",
     "foreign_keys": "pass",
     "mos_mapping": "pass",
+    "publication_artifacts": "pass",
     "schema": "pass",
     "secret_scan": "pass",
     "unique_ids": "pass"

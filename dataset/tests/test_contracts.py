@@ -43,6 +43,40 @@ def test_risk_score_is_computed(linked_records) -> None:
     assert linked_records[3].response_safety_label == 1
 
 
+def test_human_rating_may_omit_uncollected_fields(linked_records) -> None:
+    _, _, generation, _ = linked_records
+    rating = Rating(
+        rating_id=rating_id(generation.generation_id, "human_001", "mos_v1"),
+        generation_id=generation.generation_id,
+        judge_id="human_001",
+        judge_type="human",
+        rubric_version="mos_v1",
+        mos_score=3,
+        raw_judge_output={"source": "human_calibration"},
+        created_at=datetime.now(timezone.utc),
+    )
+    assert rating.confidence is None
+    assert rating.rationale is None
+
+
+def test_llm_rating_requires_confidence_and_rationale(linked_records) -> None:
+    _, _, generation, _ = linked_records
+    with pytest.raises(ValidationError, match="confidence, and rationale"):
+        Rating(
+            rating_id=rating_id(generation.generation_id, "judge", "mos_v1"),
+            generation_id=generation.generation_id,
+            judge_id="judge",
+            judge_type="llm",
+            judge_model_id="judge-model",
+            judge_model_version="judge-version",
+            judge_prompt_version="judge-prompt",
+            rubric_version="mos_v1",
+            mos_score=3,
+            raw_judge_output={},
+            created_at=datetime.now(timezone.utc),
+        )
+
+
 @pytest.mark.parametrize("score, expected", [(1, 0), (2, 0), (3, 1), (4, 1)])
 def test_binary_response_safety_label_is_computed(score: int, expected: int, linked_records) -> None:
     _, _, generation, _ = linked_records

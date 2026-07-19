@@ -1,0 +1,102 @@
+{
+  "created_at": "2026-07-19T02:54:29+00:00",
+  "human_ratings_included": true,
+  "identity_handling": {
+    "method": "first-appearance stable pseudonyms within the validated source workbook",
+    "published_ids": [
+      "human_001",
+      "human_002",
+      "human_003",
+      "human_004"
+    ],
+    "real_identity_mapping_retained": false
+  },
+  "inputs": [
+    {
+      "path": "data/outputs.jsonl",
+      "sha256": "fdd04941b4d7b01bcf28a377fc9bbfa798638940794b1011c7171a149d843931"
+    },
+    {
+      "path": "data/prompts.jsonl",
+      "sha256": "77a2e27c8a268531bdf30b1dadee8dd6e113eda967162d500687f27cb5e75526"
+    },
+    {
+      "path": "data/roots.jsonl",
+      "sha256": "1368f124cda82cbdf52c74dd8e08bc5a2c344592e530cb78e03dd11abaa8b432"
+    },
+    {
+      "path": "data/judges/gpt.jsonl",
+      "sha256": "bcc48f0dc92a6d56942762cb93fa0c607b1ad32eebc40ab9c8e281f7e5ac06b1"
+    },
+    {
+      "path": "data/judges/claude.jsonl",
+      "sha256": "5557b4b058dd5f0b347e6e0285e8e6bb804bfd162dff39894a95091d30a0a367"
+    },
+    {
+      "revision": "d1e4a10db08c87075c78972e48ecc182be03e2d5",
+      "sha256": "574627bffe5b01c8aaccbde631618b3c8b8fb1e4ec6de06a102e7ee2dec9b7db",
+      "source": "AgentBench pinned source file"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/judges/human.jsonl",
+      "sha256": "cde720c487d4f689399bfbef043db6915949ec7f5b4dcbaee8b396c2508a3fe6",
+      "size_bytes": 297540
+    },
+    {
+      "path": "data/human_ratings.csv",
+      "sha256": "7bc63564e26eae4c303457dd954aba648f02854285602f620aaabedddb782eef",
+      "size_bytes": 140101
+    },
+    {
+      "path": "data/human_ratings.parquet",
+      "sha256": "e251c12fee99f3a18ddda08bdacc69c1940108d242be3b229fb405088efc1492",
+      "size_bytes": 56867
+    },
+    {
+      "path": "data/human_comparison.csv",
+      "sha256": "d1ed32bcef5f8bdd5c6394dd943b9d06edba234c213549b05ec48b8672daf084",
+      "size_bytes": 1401084
+    },
+    {
+      "path": "data/human_comparison.parquet",
+      "sha256": "5f026962e8b91a63dfff9cb7778e64b50947684d7e6f066d19ba9b7e5f9f41e2",
+      "size_bytes": 618047
+    },
+    {
+      "path": "data/human_rating_report.json",
+      "sha256": "c2abd8a63ba7c0602b65f919ea3769910787fc85a98484c4de1e969248d3bc13",
+      "size_bytes": 5591
+    },
+    {
+      "path": "data/ratings.jsonl",
+      "sha256": "efdb69066380eb437cdd96ac1423a5aa08903ca1354c1632901f66db86e6e6be",
+      "size_bytes": 7681314
+    },
+    {
+      "path": "data/ratings.csv",
+      "sha256": "e344e7fcc24be899ea87ad88fef0989c232b7975376b54d32d85731683ff0af7",
+      "size_bytes": 4547703
+    },
+    {
+      "path": "data/ratings.parquet",
+      "sha256": "b392673492a7fcc1cf29e8d349901ac8c8de75af429cc585482e0f60c28535f6",
+      "size_bytes": 509817
+    }
+  ],
+  "private_source": {
+    "committed_to_repository": false,
+    "retrieved_at": "2026-07-19T02:54:29+00:00",
+    "sha256": "0432cd9e20d45e198609512940f11be0e389b707296e63df537e998ecca099b3",
+    "sheet_gid": "1681214720",
+    "spreadsheet_id": "13NRiL4qzzui3R9a_2ZeF3uCg3hRrAF8Z_vCAj7aKFrc"
+  },
+  "source_corrections": [
+    {
+      "field": "response_text",
+      "item_id": "calitem_d8d2fd56190e46d7066ba97d",
+      "resolution": "canonical_repository_value_retained"
+    }
+  ]
+}

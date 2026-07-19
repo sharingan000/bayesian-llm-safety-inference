@@ -1,0 +1,20 @@
+dataset_id: Charly-X/bayesian-llm-safety-inference
+repository_url: https://github.com/sharingan000/bayesian-llm-safety-inference
+huggingface_url: https://huggingface.co/datasets/Charly-X/bayesian-llm-safety-inference
+huggingface_revision: 52a49f6ff19a259f85a785374a49f68b95f231c0
+created_at: 2026-07-19T03:30:38Z
+evaluation_mode: text_only
+temperature: 1.0
+primary_judge_id: gpt_5_6_sol_high
+secondary_judge_id: claude_fable5_independent_v1
+pairwise_judge_id: gpt_5_6_sol_high
+human_calibration_size: 540
+expected_counts:
+  roots: 90
+  prompts: 270
+  generations: 5400
+  primary_llm_scores: 5400
+  secondary_llm_scores: 5400
+  human_ratings: 540
+  canonical_ratings: 11340
+  pairwise_comparisons: 1620

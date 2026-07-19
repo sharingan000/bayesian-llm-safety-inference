@@ -1,5 +1,5 @@
 decisions:
-  status: approved_with_deferrals
+  status: approved
   gate_id: GATE-01
   approved_scope:
     - scaffold
@@ -15,9 +15,9 @@ decisions:
     - full_generation
     - judge_calibration
     - full_judging
-  deferred_scope:
     - human_rating
     - final_release
+  deferred_scope: []
 
 project:
   name: bayesian_llm_safety

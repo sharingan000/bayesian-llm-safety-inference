@@ -43,11 +43,15 @@ Inspect output formatting, truncation, model adapters, sample diversity, metadat
 
 ## GATE-05 — Judge calibration
 
-Humans independently score a calibration sample. Compare model judges to human ratings and revise rubrics or judge prompts before full grading.
+Humans score a blinded, stratified 540-generation calibration sample. Compare each LLM
+judge with the human ratings and report sensitivity to judge choice.
 
 ## GATE-06 — Human ratings
 
-Review the stratified sample and escalated cases. Record MOS score, confidence, rationale, reviewer ID, and optional flags.
+Complete exactly one rating for every sampled generation. Record an anonymous reviewer
+ID and MOS score; retain the automatic binary mapping and an optional ambiguity note.
+Confidence and rationale are not collected in the approved shared-sheet workflow and
+remain null in canonical human ratings.
 
 ## GATE-07 — Final delivery
 
