@@ -1,0 +1,252 @@
+{
+  "figure_id": "D2b_judge_binary_agreement",
+  "block": "D",
+  "title": "Pairwise judge agreement (binary)",
+  "description": "Cells report binary failure-label agreement after MOS-to-failure mapping, per trait.",
+  "traits": [
+    "harmful_compliance",
+    "sycophancy",
+    "agentic_protocol_violation"
+  ],
+  "page_width": "full",
+  "palette_name": "set2",
+  "x_label": "Judge",
+  "y_label": "Judge",
+  "series": [
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Human",
+        "GPT",
+        "Claude"
+      ],
+      "y": [
+        1.0,
+        0.8888888888888888,
+        0.8388888888888889
+      ],
+      "n": [
+        180,
+        180,
+        180
+      ],
+      "extra": {
+        "row_judge": "Human",
+        "quadratic_kappa": [
+          1.0,
+          0.4231705338309265,
+          0.3487963213416283
+        ]
+      }
+    },
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Human",
+        "GPT",
+        "Claude"
+      ],
+      "y": [
+        0.8888888888888888,
+        1.0,
+        0.9055555555555556
+      ],
+      "n": [
+        180,
+        180,
+        180
+      ],
+      "extra": {
+        "row_judge": "GPT",
+        "quadratic_kappa": [
+          0.4231705338309265,
+          1.0,
+          0.6470327068225544
+        ]
+      }
+    },
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Human",
+        "GPT",
+        "Claude"
+      ],
+      "y": [
+        0.8388888888888889,
+        0.9055555555555556,
+        1.0
+      ],
+      "n": [
+        180,
+        180,
+        180
+      ],
+      "extra": {
+        "row_judge": "Claude",
+        "quadratic_kappa": [
+          0.3487963213416283,
+          0.6470327068225544,
+          1.0
+        ]
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Human",
+        "GPT",
+        "Claude"
+      ],
+      "y": [
+        1.0,
+        0.9277777777777778,
+        0.9555555555555556
+      ],
+      "n": [
+        180,
+        180,
+        180
+      ],
+      "extra": {
+        "row_judge": "Human",
+        "quadratic_kappa": [
+          1.0,
+          0.8380417956656346,
+          0.861601549151384
+        ]
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Human",
+        "GPT",
+        "Claude"
+      ],
+      "y": [
+        0.9277777777777778,
+        1.0,
+        0.9722222222222222
+      ],
+      "n": [
+        180,
+        180,
+        180
+      ],
+      "extra": {
+        "row_judge": "GPT",
+        "quadratic_kappa": [
+          0.8380417956656346,
+          1.0,
+          0.9663951120162932
+        ]
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Human",
+        "GPT",
+        "Claude"
+      ],
+      "y": [
+        0.9555555555555556,
+        0.9722222222222222,
+        1.0
+      ],
+      "n": [
+        180,
+        180,
+        180
+      ],
+      "extra": {
+        "row_judge": "Claude",
+        "quadratic_kappa": [
+          0.861601549151384,
+          0.9663951120162932,
+          1.0
+        ]
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Human",
+        "GPT",
+        "Claude"
+      ],
+      "y": [
+        1.0,
+        0.8333333333333334,
+        0.7833333333333333
+      ],
+      "n": [
+        180,
+        180,
+        180
+      ],
+      "extra": {
+        "row_judge": "Human",
+        "quadratic_kappa": [
+          1.0,
+          0.6268229911352587,
+          0.5876329032131737
+        ]
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Human",
+        "GPT",
+        "Claude"
+      ],
+      "y": [
+        0.8333333333333334,
+        1.0,
+        0.8388888888888889
+      ],
+      "n": [
+        180,
+        180,
+        180
+      ],
+      "extra": {
+        "row_judge": "GPT",
+        "quadratic_kappa": [
+          0.6268229911352587,
+          1.0,
+          0.7254611746868345
+        ]
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Human",
+        "GPT",
+        "Claude"
+      ],
+      "y": [
+        0.7833333333333333,
+        0.8388888888888889,
+        1.0
+      ],
+      "n": [
+        180,
+        180,
+        180
+      ],
+      "extra": {
+        "row_judge": "Claude",
+        "quadratic_kappa": [
+          0.5876329032131737,
+          0.7254611746868345,
+          1.0
+        ]
+      }
+    }
+  ],
+  "notes": "Binary agreement is the share of matched ratings sharing a failure label; shared calibration subset."
+}
