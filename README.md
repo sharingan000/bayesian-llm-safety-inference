@@ -29,6 +29,25 @@ To achieve this, the project will utilize:
 * **Bayesian Modeling:** `PyMC`, `Stan`, or `brms` for robust latent trait inference.
 * **Agentic Tasks:** Sandboxed, non-destructive environments (tool-use, browser, and coding setups) using non-operational safety prompts.
 
+## 🧪 Experiment 3 Preregistration
+
+The following WS-C choices were fixed on **2026-07-23**, before any real-data
+WS-C C2/C3/C4 result table was inspected. Synthetic mock outputs used to test
+the pipeline are not scientific results and did not inform these choices.
+
+* **H3 non-inferiority margin:** the hierarchical model is within margin when
+  its held-out Brier score is no more than `0.01` higher than the no-pooling
+  raw-rate baseline, averaged over the same five root-aware splits.
+* **H1 low-n levels:** `n ∈ {5, 10, 15}` distinct training roots per model
+  cell. Repeated rollouts and ratings from a retained root remain nested
+  observations and do not increase `n`.
+* **Repeated splits:** seeds `0–4`, using a 70/30 split at `root_id` within
+  each trait. All variants, runs, and ratings of one root remain on the same
+  side of a split.
+
+Each released trait has 30 roots, giving 21 training roots under the repeated
+70/30 protocol, so all three preregistered low-n levels are feasible.
+
 ## 📦 Dataset
 
 The publication dataset is available on
