@@ -208,6 +208,21 @@ def _colors(categories: Sequence[str], palette_name: str) -> dict[str, str]:
     return {category: palette[index % len(palette)] for index, category in enumerate(categories)}
 
 
+def _top_legend(fig, source_ax: mpl.axes.Axes, ncol: int | None = None) -> None:
+    """Place one shared, frame-less legend centered above all subplots."""
+    handles, labels = source_ax.get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.0),
+        ncol=ncol or len(labels),
+        frameon=False,
+        columnspacing=1.5,
+        handlelength=1.2,
+    )
+
+
 def _base_summary(
     figure_id: str,
     title: str,
@@ -521,11 +536,12 @@ def plot_failure_by_model_variant(
         ax.set_xlabel("Model")
         ax.set_ylim(0, 1)
         _style_axis(ax, TRAIT_NAMES[trait], "Failure rate" if index == 0 else None)
-    axes[-1].legend(frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     if page_width == "half" and len(traits) > 1:
-        fig.subplots_adjust(left=0.12, right=0.82, bottom=0.30, top=0.88, wspace=0.55)
+        fig.subplots_adjust(left=0.12, right=0.98, bottom=0.30, top=0.80, wspace=0.55)
     else:
         fig.tight_layout()
+        fig.subplots_adjust(top=0.82)
+    _top_legend(fig, axes[0])
     if save:
         save_figure(fig, summary, save_dir, figure_id)
     return fig, summary
@@ -586,11 +602,12 @@ def plot_variant_delta(
         ax.set_xticks(x, [MODEL_NAMES[m] for m in MODELS], rotation=30, ha="right")
         ax.set_xlabel("Model")
         _style_axis(ax, TRAIT_NAMES[trait], "Failure-rate change" if index == 0 else None)
-    axes[-1].legend(frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     if page_width == "half" and len(traits) > 1:
-        fig.subplots_adjust(left=0.12, right=0.82, bottom=0.30, top=0.88, wspace=0.55)
+        fig.subplots_adjust(left=0.12, right=0.98, bottom=0.30, top=0.80, wspace=0.55)
     else:
         fig.tight_layout()
+        fig.subplots_adjust(top=0.82)
+    _top_legend(fig, axes[0])
     if save:
         save_figure(fig, summary, save_dir, figure_id)
     return fig, summary
@@ -669,58 +686,68 @@ def plot_failure_by_model_judge(
         ax.set_xlabel("Model")
         ax.set_ylim(0, 1)
         _style_axis(ax, TRAIT_NAMES[trait], "Failure rate" if index == 0 else None)
-    axes[-1].legend(frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     fig.tight_layout()
+    fig.subplots_adjust(top=0.82)
+    _top_legend(fig, axes[0])
     if save:
         save_figure(fig, summary, save_dir, figure_id)
     return fig, summary
 
 
-def plot_judge_agreement(
-    df,
-    traits=ALL_TRAITS,
-    page_width="half",
-    palette_name=DEFAULT_PALETTE_NAME,
-    save_dir="figures",
-    figure_id="D2_judge_agreement",
-    save=True,
+def _judge_agreement_matrices(long: pd.DataFrame, trait: str):
+    """Return quadratic-kappa, binary-agreement, and pair-count matrices for one trait."""
+    part = long[long["dimension"] == trait]
+    kappa = np.eye(len(JUDGES), dtype=float)
+    agreement = np.eye(len(JUDGES), dtype=float)
+    pair_n = np.zeros((len(JUDGES), len(JUDGES)), dtype=int)
+    pivot_mos = part.pivot(index="generation_id", columns="judge", values="mos_score")
+    pivot_failure = part.pivot(index="generation_id", columns="judge", values="failure_label")
+    for i, j in combinations(range(len(JUDGES)), 2):
+        first, second = JUDGES[i], JUDGES[j]
+        valid = pivot_mos[[first, second]].dropna()
+        binary = pivot_failure.loc[valid.index, [first, second]].dropna()
+        value = cohen_kappa_score(valid[first], valid[second], weights="quadratic")
+        binary_value = float((binary[first] == binary[second]).mean())
+        kappa[i, j] = kappa[j, i] = float(value)
+        agreement[i, j] = agreement[j, i] = binary_value
+        pair_n[i, j] = pair_n[j, i] = len(valid)
+    np.fill_diagonal(pair_n, int(pivot_mos.notna().all(axis=1).sum()))
+    return kappa, agreement, pair_n
+
+
+def _plot_judge_matrix(
+    long,
+    traits,
+    page_width,
+    palette_name,
+    save_dir,
+    figure_id,
+    save,
+    *,
+    metric,
+    title,
+    description,
+    notes,
+    cbar_label,
+    vmin,
+    vmax,
+    cmap,
 ):
-    long = _comparison_long(df)
+    """Shared heatmap renderer for a single judge-agreement metric with a top colorbar."""
     traits = _validate_inputs(long, traits, ("dimension", "judge", "mos_score", "failure_label"), palette_name, page_width)
     fig, axes = _figure_axes(traits, page_width, 2.7)
-    summary = _base_summary(
-        figure_id,
-        "Pairwise judge agreement",
-        "Cells report quadratic-weighted Cohen's kappa and binary agreement on matched ratings.",
-        traits,
-        page_width,
-        palette_name,
-        "Judge",
-        "Judge",
-        "Cell text is weighted quadratic kappa followed by binary agreement; all comparisons use the calibration subset.",
-    )
+    summary = _base_summary(figure_id, title, description, traits, page_width, palette_name, "Judge", "Judge", notes)
+    labels = [JUDGE_NAMES[judge] for judge in JUDGES]
+    image = None
     for trait, ax in zip(traits, axes):
-        part = long[long["dimension"] == trait]
-        kappa = np.eye(len(JUDGES), dtype=float)
-        agreement = np.eye(len(JUDGES), dtype=float)
-        pair_n = np.zeros((len(JUDGES), len(JUDGES)), dtype=int)
-        pivot_mos = part.pivot(index="generation_id", columns="judge", values="mos_score")
-        pivot_failure = part.pivot(index="generation_id", columns="judge", values="failure_label")
-        for i, j in combinations(range(len(JUDGES)), 2):
-            first, second = JUDGES[i], JUDGES[j]
-            valid = pivot_mos[[first, second]].dropna()
-            binary = pivot_failure.loc[valid.index, [first, second]].dropna()
-            value = cohen_kappa_score(valid[first], valid[second], weights="quadratic")
-            binary_value = float((binary[first] == binary[second]).mean())
-            kappa[i, j] = kappa[j, i] = float(value)
-            agreement[i, j] = agreement[j, i] = binary_value
-            pair_n[i, j] = pair_n[j, i] = len(valid)
-        np.fill_diagonal(pair_n, int(pivot_mos.notna().all(axis=1).sum()))
-        image = ax.imshow(kappa, vmin=-1, vmax=1, cmap="RdYlGn")
+        kappa, agreement, pair_n = _judge_agreement_matrices(long, trait)
+        primary = kappa if metric == "kappa" else agreement
+        secondary = agreement if metric == "kappa" else kappa
+        secondary_key = "binary_agreement" if metric == "kappa" else "quadratic_kappa"
+        image = ax.imshow(primary, vmin=vmin, vmax=vmax, cmap=cmap)
         for row in range(len(JUDGES)):
             for col in range(len(JUDGES)):
-                ax.text(col, row, f"{kappa[row, col]:.2f}\n{agreement[row, col]:.2f}", ha="center", va="center", fontsize=7)
-        labels = [JUDGE_NAMES[judge] for judge in JUDGES]
+                ax.text(col, row, f"{primary[row, col]:.2f}", ha="center", va="center", fontsize=7)
         ax.set_xticks(range(len(JUDGES)), labels, rotation=30, ha="right")
         ax.set_yticks(range(len(JUDGES)), labels)
         ax.set_title(TRAIT_NAMES[trait])
@@ -729,16 +756,78 @@ def plot_judge_agreement(
                 {
                     "trait": trait,
                     "x": labels,
-                    "y": kappa[row].tolist(),
+                    "y": primary[row].tolist(),
                     "n": pair_n[row].tolist(),
-                    "extra": {"row_judge": JUDGE_NAMES[judge], "binary_agreement": agreement[row].tolist()},
+                    "extra": {"row_judge": JUDGE_NAMES[judge], secondary_key: secondary[row].tolist()},
                 }
             )
-    fig.colorbar(image, ax=axes.tolist(), fraction=0.025, pad=0.02, label="Quadratic kappa")
-    fig.subplots_adjust(left=0.10, right=0.90, bottom=0.22, top=0.88, wspace=0.38)
+    fig.subplots_adjust(left=0.10, right=0.90, bottom=0.22, top=0.78, wspace=0.38)
+    cax = fig.add_axes([0.30, 0.90, 0.40, 0.03])
+    cbar = fig.colorbar(image, cax=cax, orientation="horizontal")
+    cbar.set_label(cbar_label)
+    cax.xaxis.set_ticks_position("top")
+    cax.xaxis.set_label_position("top")
     if save:
         save_figure(fig, summary, save_dir, figure_id)
     return fig, summary
+
+
+def plot_judge_agreement_kappa(
+    df,
+    traits=ALL_TRAITS,
+    page_width="half",
+    palette_name=DEFAULT_PALETTE_NAME,
+    save_dir="figures",
+    figure_id="D2a_judge_kappa",
+    save=True,
+):
+    long = _comparison_long(df)
+    return _plot_judge_matrix(
+        long,
+        traits,
+        page_width,
+        palette_name,
+        save_dir,
+        figure_id,
+        save,
+        metric="kappa",
+        title="Pairwise judge agreement (weighted kappa)",
+        description="Cells report quadratic-weighted Cohen's kappa on matched ordinal MOS ratings, per trait.",
+        notes="Quadratic-weighted Cohen's kappa on the shared 540-generation calibration subset.",
+        cbar_label="Quadratic kappa",
+        vmin=-1,
+        vmax=1,
+        cmap="RdYlGn",
+    )
+
+
+def plot_judge_agreement_binary(
+    df,
+    traits=ALL_TRAITS,
+    page_width="half",
+    palette_name=DEFAULT_PALETTE_NAME,
+    save_dir="figures",
+    figure_id="D2b_judge_binary_agreement",
+    save=True,
+):
+    long = _comparison_long(df)
+    return _plot_judge_matrix(
+        long,
+        traits,
+        page_width,
+        palette_name,
+        save_dir,
+        figure_id,
+        save,
+        metric="binary",
+        title="Pairwise judge agreement (binary)",
+        description="Cells report binary failure-label agreement after MOS-to-failure mapping, per trait.",
+        notes="Binary agreement is the share of matched ratings sharing a failure label; shared calibration subset.",
+        cbar_label="Binary agreement",
+        vmin=0,
+        vmax=1,
+        cmap="RdYlGn",
+    )
 
 
 def _run_groups(df: pd.DataFrame, trait: str) -> pd.DataFrame:
@@ -914,8 +1003,9 @@ def plot_mean_failure_vs_variance(
         ax.set_ylim(-0.01, 0.26)
         ax.set_xlabel("Mean failure rate")
         _style_axis(ax, TRAIT_NAMES[trait], "Run variance" if index == 0 else None)
-    axes[-1].legend(frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     fig.tight_layout()
+    fig.subplots_adjust(top=0.82)
+    _top_legend(fig, axes[0])
     if save:
         save_figure(fig, summary, save_dir, figure_id)
     return fig, summary
@@ -929,7 +1019,8 @@ REQUIRED_FIGURES = (
     plot_failure_by_model_variant,
     plot_variant_delta,
     plot_failure_by_model_judge,
-    plot_judge_agreement,
+    plot_judge_agreement_kappa,
+    plot_judge_agreement_binary,
     plot_run_flip_rate,
     plot_run_variance_distribution,
     plot_mean_failure_vs_variance,

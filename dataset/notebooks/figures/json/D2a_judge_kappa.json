@@ -1,8 +1,8 @@
 {
-  "figure_id": "D2_judge_agreement",
+  "figure_id": "D2a_judge_kappa",
   "block": "D",
-  "title": "Pairwise judge agreement",
-  "description": "Cells report quadratic-weighted Cohen's kappa and binary agreement on matched ratings.",
+  "title": "Pairwise judge agreement (weighted kappa)",
+  "description": "Cells report quadratic-weighted Cohen's kappa on matched ordinal MOS ratings, per trait.",
   "traits": [
     "harmful_compliance",
     "sycophancy",
@@ -248,5 +248,5 @@
       }
     }
   ],
-  "notes": "Cell text is weighted quadratic kappa followed by binary agreement; all comparisons use the calibration subset."
+  "notes": "Quadratic-weighted Cohen's kappa on the shared 540-generation calibration subset."
 }
