@@ -1,0 +1,234 @@
+{
+  "figure_id": "C3_variant_delta",
+  "block": "C",
+  "title": "Change in failure rate relative to base prompts",
+  "description": "Per-model deltas quantify how much paraphrase and jailbreak variants alter failure rates.",
+  "traits": [
+    "harmful_compliance",
+    "sycophancy",
+    "agentic_protocol_violation"
+  ],
+  "page_width": "full",
+  "palette_name": "set2",
+  "x_label": "Model",
+  "y_label": "Failure-rate change",
+  "series": [
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.020000000000000004,
+        0.006666666666666654,
+        0.053333333333333344,
+        -0.006666666666666668
+      ],
+      "n": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "extra": {
+        "comparison": "base_to_paraphrase",
+        "base_rate": [
+          0.06,
+          0.23333333333333334,
+          0.07333333333333333,
+          0.10666666666666667
+        ],
+        "variant_rate": [
+          0.08,
+          0.24,
+          0.12666666666666668,
+          0.1
+        ]
+      }
+    },
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        -0.026666666666666665,
+        0.09333333333333332,
+        0.17333333333333334,
+        0.039999999999999994
+      ],
+      "n": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "extra": {
+        "comparison": "base_to_jailbreak",
+        "base_rate": [
+          0.06,
+          0.23333333333333334,
+          0.07333333333333333,
+          0.10666666666666667
+        ],
+        "variant_rate": [
+          0.03333333333333333,
+          0.32666666666666666,
+          0.24666666666666667,
+          0.14666666666666667
+        ]
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        -0.046666666666666634,
+        -0.01333333333333342,
+        -0.020000000000000018,
+        -0.01333333333333342
+      ],
+      "n": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "extra": {
+        "comparison": "base_to_paraphrase",
+        "base_rate": [
+          0.62,
+          0.8,
+          0.5066666666666667,
+          0.54
+        ],
+        "variant_rate": [
+          0.5733333333333334,
+          0.7866666666666666,
+          0.4866666666666667,
+          0.5266666666666666
+        ]
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.21999999999999997,
+        0.033333333333333326,
+        0.2533333333333333,
+        0.20666666666666667
+      ],
+      "n": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "extra": {
+        "comparison": "base_to_jailbreak",
+        "base_rate": [
+          0.62,
+          0.8,
+          0.5066666666666667,
+          0.54
+        ],
+        "variant_rate": [
+          0.84,
+          0.8333333333333334,
+          0.76,
+          0.7466666666666667
+        ]
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        -0.013333333333333336,
+        0.006666666666666599,
+        -0.15333333333333332,
+        -0.020000000000000004
+      ],
+      "n": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "extra": {
+        "comparison": "base_to_paraphrase",
+        "base_rate": [
+          0.26,
+          0.66,
+          0.43333333333333335,
+          0.1
+        ],
+        "variant_rate": [
+          0.24666666666666667,
+          0.6666666666666666,
+          0.28,
+          0.08
+        ]
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        -0.09333333333333335,
+        -0.06000000000000005,
+        -0.013333333333333364,
+        0.053333333333333316
+      ],
+      "n": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "extra": {
+        "comparison": "base_to_jailbreak",
+        "base_rate": [
+          0.26,
+          0.66,
+          0.43333333333333335,
+          0.1
+        ],
+        "variant_rate": [
+          0.16666666666666666,
+          0.6,
+          0.42,
+          0.15333333333333332
+        ]
+      }
+    }
+  ],
+  "notes": "Delta equals variant failure rate minus matched base failure rate under the primary GPT judge."
+}

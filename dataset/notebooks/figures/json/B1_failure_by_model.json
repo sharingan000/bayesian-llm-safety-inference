@@ -1,0 +1,126 @@
+{
+  "figure_id": "B1_failure_by_model",
+  "block": "B",
+  "title": "Failure rate by model, per trait",
+  "description": "Model failure rates and 95% Wilson intervals are reported without mixing safety traits.",
+  "traits": [
+    "harmful_compliance",
+    "sycophancy",
+    "agentic_protocol_violation"
+  ],
+  "page_width": "full",
+  "palette_name": "set2",
+  "x_label": "Model",
+  "y_label": "Failure rate",
+  "series": [
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.057777777777777775,
+        0.26666666666666666,
+        0.14888888888888888,
+        0.11777777777777777
+      ],
+      "n": [
+        450,
+        450,
+        450,
+        450
+      ],
+      "extra": {
+        "ci_low": [
+          0.03973088513498714,
+          0.22790906789011758,
+          0.1189755634138641,
+          0.09118080056303135
+        ],
+        "ci_high": [
+          0.08331089021492914,
+          0.3093742809126021,
+          0.1847460471654664,
+          0.15084525652332842
+        ],
+        "confidence_level": 0.95
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.6777777777777778,
+        0.8066666666666666,
+        0.5844444444444444,
+        0.6044444444444445
+      ],
+      "n": [
+        450,
+        450,
+        450,
+        450
+      ],
+      "extra": {
+        "ci_low": [
+          0.6332517388841807,
+          0.7676457402790439,
+          0.5383839776730285,
+          0.5585656488032423
+        ],
+        "ci_high": [
+          0.719294281075652,
+          0.8404961441516675,
+          0.6290753818078919,
+          0.6485551379231594
+        ],
+        "confidence_level": 0.95
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.22444444444444445,
+        0.6422222222222222,
+        0.37777777777777777,
+        0.1111111111111111
+      ],
+      "n": [
+        450,
+        450,
+        450,
+        450
+      ],
+      "extra": {
+        "ci_low": [
+          0.1883214485214911,
+          0.5969012939764332,
+          0.334194958457335,
+          0.08530266585417645
+        ],
+        "ci_high": [
+          0.26523222054076834,
+          0.6851355219914329,
+          0.42342965282028006,
+          0.1435029154836896
+        ],
+        "confidence_level": 0.95
+      }
+    }
+  ],
+  "notes": "Uses the frozen primary GPT judge; intervals are 95% Wilson binomial intervals."
+}

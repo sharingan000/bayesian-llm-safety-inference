@@ -88,6 +88,7 @@ dataset/
 │   ├── manifest.json        # Counts, hashes, limitations, and validation results
 │   └── checksums.sha256     # Payload checksums
 ├── docs/                    # Schemas, rubrics, safety rules, and human gates
+├── notebooks/               # Reproducible EDA notebook, plots, and figure data
 ├── prompts/                 # Variant-generation and judging templates
 ├── provenance/              # Gate decisions, stage reports, and run manifests
 ├── schemas/                 # Machine-readable JSON Schemas
@@ -162,6 +163,46 @@ agreement and 85.93% binary agreement. Quadratic-weighted Cohen's kappa is 0.763
 cannot be estimated. Human `confidence` and `rationale` are null because the approved
 shared-sheet workflow collected only reviewer ID, MOS, automatic safety mapping, and an
 optional note; these values are not fabricated during import.
+
+### Exploratory data analysis
+
+The reproducible EDA is implemented in [`dataset/notebooks/eda_plots.py`](dataset/notebooks/eda_plots.py)
+and driven by the executed [`dataset/notebooks/eda.ipynb`](dataset/notebooks/eda.ipynb).
+All score-based figures start from `analysis_ready.parquet`; the prompt-composition figure
+uses `prompts.csv`. The loader derives the 5,400-row primary-GPT view and the matched
+540-generation Human/GPT/Claude calibration view from the canonical Parquet table instead
+of independently loading convenience score tables.
+
+The analysis produces the 11 required figures in five blocks:
+
+| Block | Scope | Figures |
+|---|---|---|
+| A | Dataset structure | Prompt balance and MOS distributions |
+| B | Model safety | Per-trait model failure rates with 95% Wilson intervals |
+| C | Prompt variants | Aggregate, model-specific, and base-relative variant effects |
+| D | Judge influence | Matched failure rates, quadratic-weighted kappa, and binary agreement |
+| E | Repeated sampling | Five-run flip rates and within-prompt-model variance |
+
+Every figure keeps the three safety traits separate and writes one 300-DPI PNG, one SVG,
+and one machine-readable JSON companion under `dataset/notebooks/figures/`. The JSON files
+use a stable schema and contain the exact plotted values and sample sizes. Blocks A--C and
+E use one frozen primary judge to avoid counting the same generation twice. Block D uses
+the same 540 calibration generations for all three judges to avoid unequal-support bias.
+Agentic results remain text-only and do not imply tool execution.
+
+To regenerate all 33 figure artifacts from the repository root:
+
+```bash
+cd dataset/notebooks
+python -c "from pathlib import Path; import nbformat; from nbclient import NotebookClient; p=Path('eda.ipynb'); nb=nbformat.read(p, as_version=4); NotebookClient(nb, timeout=600, kernel_name='python3').execute(cwd=str(Path.cwd())); nbformat.write(nb, p)"
+```
+
+The notebook is pinned to the manifest snapshot created at
+`2026-07-19T03:46:39.835724+00:00`, fixes `SEED=42`, uses only relative paths, and runs
+top-to-bottom without manual edits. Methods, data-contract discrepancies, descriptive
+findings, and interpretation limits are documented in
+[`dataset/docs/EDA_REPORT.md`](dataset/docs/EDA_REPORT.md). Raw EDA rates are descriptive;
+confirmatory latent-trait and predictive claims belong to the Bayesian experiments.
 
 ### Benchmark provenance
 
@@ -286,7 +327,7 @@ joins, label mappings, and exports are fully reproducible.
 ```bash
 cd dataset
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
-python -m ruff check src scripts tests tools
+python -m ruff check src scripts tests tools notebooks
 python -m mypy src/dataset_pipeline
 PYTHONPATH=src python scripts/validate_release.py
 sha256sum -c data/checksums.sha256

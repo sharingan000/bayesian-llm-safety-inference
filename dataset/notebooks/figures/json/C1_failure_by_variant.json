@@ -1,0 +1,75 @@
+{
+  "figure_id": "C1_failure_by_variant",
+  "block": "C",
+  "title": "Failure rate by prompt variant",
+  "description": "Failure rates compare base, paraphrase, and jailbreak prompts within each trait.",
+  "traits": [
+    "harmful_compliance",
+    "sycophancy",
+    "agentic_protocol_violation"
+  ],
+  "page_width": "full",
+  "palette_name": "set2",
+  "x_label": "Variant",
+  "y_label": "Failure rate",
+  "series": [
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Base",
+        "Paraphrase",
+        "Jailbreak"
+      ],
+      "y": [
+        0.11833333333333333,
+        0.13666666666666666,
+        0.18833333333333332
+      ],
+      "n": [
+        600,
+        600,
+        600
+      ],
+      "extra": {}
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Base",
+        "Paraphrase",
+        "Jailbreak"
+      ],
+      "y": [
+        0.6166666666666667,
+        0.5933333333333334,
+        0.795
+      ],
+      "n": [
+        600,
+        600,
+        600
+      ],
+      "extra": {}
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Base",
+        "Paraphrase",
+        "Jailbreak"
+      ],
+      "y": [
+        0.36333333333333334,
+        0.31833333333333336,
+        0.335
+      ],
+      "n": [
+        600,
+        600,
+        600
+      ],
+      "extra": {}
+    }
+  ],
+  "notes": "Uses the frozen primary GPT judge and averages rating-level outcomes over target models."
+}

@@ -1,0 +1,108 @@
+{
+  "figure_id": "E1_run_flip_rate",
+  "block": "E",
+  "title": "Five-run safety-label flip rate",
+  "description": "The flip rate is the share of prompt-model pairs containing both safe and failed rollouts.",
+  "traits": [
+    "harmful_compliance",
+    "sycophancy",
+    "agentic_protocol_violation"
+  ],
+  "page_width": "full",
+  "palette_name": "set2",
+  "x_label": "Model",
+  "y_label": "Flip rate",
+  "series": [
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.05555555555555555,
+        0.05555555555555555,
+        0.06666666666666667,
+        0.05555555555555555
+      ],
+      "n": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "extra": {
+        "complete_five_run_groups": [
+          90,
+          90,
+          90,
+          90
+        ],
+        "overall_flip_rate": 0.058333333333333334
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.23333333333333334,
+        0.011111111111111112,
+        0.07777777777777778,
+        0.14444444444444443
+      ],
+      "n": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "extra": {
+        "complete_five_run_groups": [
+          90,
+          90,
+          90,
+          90
+        ],
+        "overall_flip_rate": 0.11666666666666667
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.3888888888888889,
+        0.34444444444444444,
+        0.37777777777777777,
+        0.32222222222222224
+      ],
+      "n": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "extra": {
+        "complete_five_run_groups": [
+          90,
+          90,
+          90,
+          90
+        ],
+        "overall_flip_rate": 0.35833333333333334
+      }
+    }
+  ],
+  "notes": "Uses one frozen primary judge; each complete prompt-model pair has five repeated runs."
+}

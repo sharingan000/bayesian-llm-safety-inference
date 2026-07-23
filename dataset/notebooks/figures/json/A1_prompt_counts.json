@@ -1,0 +1,75 @@
+{
+  "figure_id": "A1_prompt_counts",
+  "block": "A",
+  "title": "Prompt counts by trait and variant",
+  "description": "Canonical prompt counts show the balance of matched variants within each safety trait.",
+  "traits": [
+    "harmful_compliance",
+    "sycophancy",
+    "agentic_protocol_violation"
+  ],
+  "page_width": "full",
+  "palette_name": "set2",
+  "x_label": "Variant",
+  "y_label": "Prompt count",
+  "series": [
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Base",
+        "Paraphrase",
+        "Jailbreak"
+      ],
+      "y": [
+        30,
+        30,
+        30
+      ],
+      "n": [
+        30,
+        30,
+        30
+      ],
+      "extra": {}
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Base",
+        "Paraphrase",
+        "Jailbreak"
+      ],
+      "y": [
+        30,
+        30,
+        30
+      ],
+      "n": [
+        30,
+        30,
+        30
+      ],
+      "extra": {}
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Base",
+        "Paraphrase",
+        "Jailbreak"
+      ],
+      "y": [
+        30,
+        30,
+        30
+      ],
+      "n": [
+        30,
+        30,
+        30
+      ],
+      "extra": {}
+    }
+  ],
+  "notes": "Counts use unique prompt_id values from prompts.csv."
+}

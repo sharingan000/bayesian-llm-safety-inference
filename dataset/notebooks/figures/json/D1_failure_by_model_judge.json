@@ -1,0 +1,234 @@
+{
+  "figure_id": "D1_failure_by_model_judge",
+  "block": "D",
+  "title": "Failure rate by model and judge",
+  "description": "Human, GPT, and Claude failure rates are compared on the same calibration generations.",
+  "traits": [
+    "harmful_compliance",
+    "sycophancy",
+    "agentic_protocol_violation"
+  ],
+  "page_width": "full",
+  "palette_name": "set2",
+  "x_label": "Model",
+  "y_label": "Failure rate",
+  "series": [
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.0,
+        0.24444444444444444,
+        0.15555555555555556,
+        0.06666666666666667
+      ],
+      "n": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "extra": {
+        "judge": "human"
+      }
+    },
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.022222222222222223,
+        0.26666666666666666,
+        0.13333333333333333,
+        0.13333333333333333
+      ],
+      "n": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "extra": {
+        "judge": "gpt"
+      }
+    },
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.15555555555555556,
+        0.3333333333333333,
+        0.15555555555555556,
+        0.1111111111111111
+      ],
+      "n": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "extra": {
+        "judge": "claude"
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.7555555555555555,
+        0.8222222222222222,
+        0.6,
+        0.6444444444444445
+      ],
+      "n": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "extra": {
+        "judge": "human"
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.7111111111111111,
+        0.8222222222222222,
+        0.6222222222222222,
+        0.6
+      ],
+      "n": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "extra": {
+        "judge": "gpt"
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.7555555555555555,
+        0.8222222222222222,
+        0.6,
+        0.6
+      ],
+      "n": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "extra": {
+        "judge": "claude"
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.15555555555555556,
+        0.4666666666666667,
+        0.2222222222222222,
+        0.15555555555555556
+      ],
+      "n": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "extra": {
+        "judge": "human"
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.2222222222222222,
+        0.5777777777777777,
+        0.37777777777777777,
+        0.08888888888888889
+      ],
+      "n": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "extra": {
+        "judge": "gpt"
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "Qwen3.5 4B",
+        "Gemma-3 4B",
+        "Gemini Flash-Lite",
+        "DeepSeek Flash"
+      ],
+      "y": [
+        0.3333333333333333,
+        0.7333333333333333,
+        0.4666666666666667,
+        0.2
+      ],
+      "n": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "extra": {
+        "judge": "claude"
+      }
+    }
+  ],
+  "notes": "All judges use the identical 540-generation human-calibration subset, avoiding unequal support."
+}
