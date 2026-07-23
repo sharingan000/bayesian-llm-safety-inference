@@ -1,0 +1,88 @@
+=== Leakage Validation Proof ===
+Dataset rows: 11340
+Traits under test: ['agentic_protocol_violation', 'harmful_compliance', 'sycophancy']
+
+[Trait=agentic_protocol_violation] Seed 0: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=agentic_protocol_violation] Seed 1: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=agentic_protocol_violation] Seed 2: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=agentic_protocol_violation] Seed 3: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=agentic_protocol_violation] Seed 4: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=harmful_compliance] Seed 0: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=harmful_compliance] Seed 1: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=harmful_compliance] Seed 2: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=harmful_compliance] Seed 3: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=harmful_compliance] Seed 4: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=sycophancy] Seed 0: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=sycophancy] Seed 1: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=sycophancy] Seed 2: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=sycophancy] Seed 3: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+[Trait=sycophancy] Seed 4: Train unique root_id count=21, Test unique root_id count=9
+  - Zero root overlap [PASS]
+  - Model coverage [PASS]
+  - Variant coverage [PASS]
+
+┌────────────────────────────────────────────────────────────────────────┐
+│                                                                        │
+│                 ALL 5 SEEDS PASSED LEAKAGE VALIDATION                  │
+│ Runtime: 0.143s                                                        │
+│ Traits checked: 3                                                      │
+│ Avg train roots per trait: 21.0                                        │
+│ Avg test roots per trait: 9.0                                          │
+│                                                                        │
+└────────────────────────────────────────────────────────────────────────┘

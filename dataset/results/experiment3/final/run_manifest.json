@@ -1,0 +1,55 @@
+{
+  "status": "COMPLETE",
+  "adapter": "pymc_ws_a_winner",
+  "traits": [
+    "harmful_compliance",
+    "sycophancy",
+    "agentic_protocol_violation"
+  ],
+  "ws_a_winners": {
+    "harmful_compliance": "M1",
+    "sycophancy": "M3",
+    "agentic_protocol_violation": "M3"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "low_n_levels": [
+    5,
+    10,
+    15
+  ],
+  "h3_brier_margin": 0.01,
+  "cell_definition": "model_id x variant_type",
+  "rating_population": "all rows in analysis_ready.parquet",
+  "unseen_root_prediction": "integrate over the fitted root-effect population",
+  "source_path": "data/analysis_ready.parquet",
+  "source_sha256": "90e5f3cff10f68cca1aa7a0878c91ff4b347d6c1eb30c80324a70e1700e07b2b",
+  "source_rows": 11340,
+  "sampling_config": {
+    "draws": 3000,
+    "tune": 2000,
+    "chains": 4,
+    "cores": 4,
+    "target_accept": 0.95,
+    "retry_target_accept": 0.97,
+    "final_target_accept": 0.99,
+    "max_predictive_draws": 4000,
+    "max_rhat": 1.01,
+    "max_divergences": 5
+  },
+  "diagnostic_summary": {
+    "accepted_bayesian_fits": 60,
+    "bayesian_gates_passed": 60,
+    "max_rhat": 1.01,
+    "min_ess": 1609.0,
+    "max_divergences": 5,
+    "frequentist_fits": 15,
+    "frequentist_converged": 15
+  },
+  "note": "Inspect diagnostics.csv before reporting the real-data verdicts."
+}

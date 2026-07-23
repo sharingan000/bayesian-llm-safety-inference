@@ -48,6 +48,23 @@ the pipeline are not scientific results and did not inform these choices.
 Each released trait has 30 roots, giving 21 training roots under the repeated
 70/30 protocol, so all three preregistered low-n levels are feasible.
 
+### Experiment 3 Results
+
+WS-C is implemented with root-aware held-out prediction, unregularized
+`statsmodels` baselines, and the per-trait WS-A PyMC winners. All 60 accepted
+Bayesian refits passed the diagnostic gate; all 15 frequentist fits converged.
+
+| Trait | H1 calibration | H2 prediction | H3 shrinkage |
+|---|---|---|---|
+| Harmful compliance | Supported | Not supported | Not supported |
+| Sycophancy | Supported | Not supported | Not supported |
+| Agentic protocol violation | Not supported | Supported | Supported |
+
+The fixed-schema tables, coverage figure, diagnostics, and numerical verdicts
+are in [`dataset/results/experiment3/final`](dataset/results/experiment3/final).
+See [`dataset/docs/EXPERIMENT_3.md`](dataset/docs/EXPERIMENT_3.md) for the model,
+prediction, caching, diagnostic, and reproduction protocol.
+
 ## 📦 Dataset
 
 The publication dataset is available on

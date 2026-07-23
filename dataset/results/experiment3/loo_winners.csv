@@ -1,0 +1,4 @@
+trait,winner,elpd_ranking,loo_best,psis_warning,source_notebook_sha256
+agentic_protocol_violation,M3,M3 > M1 > M2,M3,false,3b1cf84e2616cb9823c0ee5e336ba0491b531f7449bda9d9d612d6f16d0e2c4f
+harmful_compliance,M1,M3 > M2 > M1,M3,false,3b1cf84e2616cb9823c0ee5e336ba0491b531f7449bda9d9d612d6f16d0e2c4f
+sycophancy,M3,M3 > M2 > M1,M3,true,3b1cf84e2616cb9823c0ee5e336ba0491b531f7449bda9d9d612d6f16d0e2c4f

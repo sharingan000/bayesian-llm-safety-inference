@@ -216,6 +216,8 @@ dataset/data/interim/
 dataset/data/processed/
 dataset/data/generated/
 dataset/artifacts/
+dataset/results/experiment3/cache/
+dataset/results/experiment3/logs/
 
 # Marimo
 marimo/_static/
