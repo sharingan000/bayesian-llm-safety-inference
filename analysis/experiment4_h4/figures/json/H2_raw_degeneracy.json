@@ -1,0 +1,61 @@
+{
+  "figure_id": "H2_raw_degeneracy",
+  "block": "H",
+  "title": "Raw-rate degeneracy (p \u2208 {0,1}) vs. \u03b8_m (always 0%)",
+  "description": "Fraction of model-cells where raw_rate collapses to p = 0 or 1, by judge bucket and regime. \u03b8_m never degenerates.",
+  "page_width": "full",
+  "palette_name": "set2",
+  "x_label": "Judge bucket",
+  "y_label": "Fraction degenerate (p \u2208 {0,1})",
+  "series": [
+    {
+      "regime": "full",
+      "x": [
+        "Drop humans",
+        "Drop humans+GPT",
+        "Drop humans+Claude",
+        "Keep humans only"
+      ],
+      "y": [
+        0.0,
+        0.0,
+        0.0,
+        0.08333333333333333
+      ],
+      "n": [
+        960,
+        960,
+        240,
+        240
+      ],
+      "extra": {
+        "method": "raw_rate"
+      }
+    },
+    {
+      "regime": "low_n_5",
+      "x": [
+        "Drop humans",
+        "Drop humans+GPT",
+        "Drop humans+Claude",
+        "Keep humans only"
+      ],
+      "y": [
+        0.06041666666666667,
+        0.07291666666666667,
+        0.09166666666666666,
+        0.225
+      ],
+      "n": [
+        960,
+        960,
+        240,
+        240
+      ],
+      "extra": {
+        "method": "raw_rate"
+      }
+    }
+  ],
+  "notes": "A 'cell' is one (trait \u00d7 variant_bucket \u00d7 seed \u00d7 model_id) tuple. \u03b8_m degeneracy is always 0%."
+}

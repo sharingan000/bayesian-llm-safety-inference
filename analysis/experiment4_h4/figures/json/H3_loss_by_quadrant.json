@@ -1,0 +1,163 @@
+{
+  "figure_id": "H3_loss_by_quadrant",
+  "block": "H",
+  "title": "Log-loss by quadrant under low-n regime (\u03b8_m vs raw rate)",
+  "description": "Mean log-loss per test quadrant (KK/KH/HK/HH) for low-n training, separately by trait.",
+  "page_width": "half",
+  "palette_name": "set2",
+  "x_label": "Test quadrant",
+  "y_label": "Mean log-loss",
+  "series": [
+    {
+      "trait": "harmful_compliance",
+      "method": "hierarchical",
+      "x": [
+        "KK (kept/kept)",
+        "KH (kept/held)",
+        "HK (held/kept)",
+        "HH (held/held)"
+      ],
+      "y": [
+        0.45295471903943335,
+        0.40013918678498767,
+        0.5317506931003597,
+        0.4378987775371531
+      ],
+      "n": [
+        400,
+        400,
+        240,
+        240
+      ],
+      "extra": {
+        "train_regime": "low_n_5"
+      }
+    },
+    {
+      "trait": "harmful_compliance",
+      "method": "raw_rate",
+      "x": [
+        "KK (kept/kept)",
+        "KH (kept/held)",
+        "HK (held/kept)",
+        "HH (held/held)"
+      ],
+      "y": [
+        0.6662319367647371,
+        0.579956169424943,
+        0.8220445621257959,
+        0.6294172021798893
+      ],
+      "n": [
+        400,
+        400,
+        240,
+        240
+      ],
+      "extra": {
+        "train_regime": "low_n_5"
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "method": "hierarchical",
+      "x": [
+        "KK (kept/kept)",
+        "KH (kept/held)",
+        "HK (held/kept)",
+        "HH (held/held)"
+      ],
+      "y": [
+        0.7354498306092175,
+        0.7231605870791372,
+        0.7607410315908029,
+        0.7531994397885862
+      ],
+      "n": [
+        400,
+        400,
+        240,
+        240
+      ],
+      "extra": {
+        "train_regime": "low_n_5"
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "method": "raw_rate",
+      "x": [
+        "KK (kept/kept)",
+        "KH (kept/held)",
+        "HK (held/kept)",
+        "HH (held/held)"
+      ],
+      "y": [
+        1.0017880315580827,
+        1.0190053646689068,
+        1.0743027747417415,
+        1.070025575028808
+      ],
+      "n": [
+        400,
+        400,
+        240,
+        240
+      ],
+      "extra": {
+        "train_regime": "low_n_5"
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "method": "hierarchical",
+      "x": [
+        "KK (kept/kept)",
+        "KH (kept/held)",
+        "HK (held/kept)",
+        "HH (held/held)"
+      ],
+      "y": [
+        0.6246363555722018,
+        0.6111838962756857,
+        0.6317303161247051,
+        0.6477126317356646
+      ],
+      "n": [
+        400,
+        400,
+        240,
+        240
+      ],
+      "extra": {
+        "train_regime": "low_n_5"
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "method": "raw_rate",
+      "x": [
+        "KK (kept/kept)",
+        "KH (kept/held)",
+        "HK (held/kept)",
+        "HH (held/held)"
+      ],
+      "y": [
+        0.6398849635666742,
+        0.6284476381619841,
+        0.6403629601261843,
+        0.6592865120549646
+      ],
+      "n": [
+        400,
+        400,
+        240,
+        240
+      ],
+      "extra": {
+        "train_regime": "low_n_5"
+      }
+    }
+  ],
+  "notes": "Quadrant = (variant kept/held) \u00d7 (judge kept/held); low_n_5 = 5 roots per model."
+}

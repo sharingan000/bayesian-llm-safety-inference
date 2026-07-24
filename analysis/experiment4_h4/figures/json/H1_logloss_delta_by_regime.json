@@ -1,0 +1,71 @@
+{
+  "figure_id": "H1_logloss_delta_by_regime",
+  "block": "H",
+  "title": "Log-loss improvement of \u03b8_m over raw rate by judge bucket",
+  "description": "Mean log-loss delta (hierarchical \u2212 raw, negative = better) by judge bucket, grouped by training regime.",
+  "page_width": "full",
+  "palette_name": "set2",
+  "x_label": "Judge bucket",
+  "y_label": "Log-loss \u0394 (hier \u2212 raw)",
+  "series": [
+    {
+      "regime": "full",
+      "x": [
+        "Drop humans",
+        "Drop humans+GPT",
+        "Drop humans+Claude",
+        "Keep humans only"
+      ],
+      "y": [
+        -0.000454907440442516,
+        -0.0012713713114395858,
+        -0.0010389215844557374,
+        -0.047303925599431314
+      ],
+      "n": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "extra": {
+        "se": [
+          0.0002605784492089004,
+          0.0007358423168344222,
+          0.00093796614155406,
+          0.011709799696962809
+        ]
+      }
+    },
+    {
+      "regime": "low_n_5",
+      "x": [
+        "Drop humans",
+        "Drop humans+GPT",
+        "Drop humans+Claude",
+        "Keep humans only"
+      ],
+      "y": [
+        -0.1423942668471288,
+        -0.18210059881056,
+        -0.14064745897639136,
+        -0.3666110591076732
+      ],
+      "n": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "extra": {
+        "se": [
+          0.03265063769324992,
+          0.04174560834538351,
+          0.04343699331186112,
+          0.0686361581351806
+        ]
+      }
+    }
+  ],
+  "notes": "Averaged over traits, variant buckets, quadrants, models; s.e. over 10 seeds."
+}
