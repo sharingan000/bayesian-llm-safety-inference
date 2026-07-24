@@ -278,6 +278,29 @@ Each released trait has 30 roots, giving 21 training roots under the repeated
 Git history preserves the separation between this preregistration and the final
 scientific run.
 
+### WS-B: Leakage-safe group splitting
+
+WS-B implements the root-aware data contract in
+[`experiments/experiment3/splits.py`](experiments/experiment3/splits.py). For a
+requested safety trait and seed, `make_split` filters the analysis table by
+`dimension`, shuffles the unique `root_id` values deterministically, and returns
+only the row indices for a 70/30 train/test split. Every variant, rollout, and
+rating associated with one root therefore remains on the same side of the split.
+
+`subsample_low_n` implements the preregistered low-data conditions. It samples
+`n ∈ {5, 10, 15}` distinct training roots independently within each `model_id`
+cell, without adding `variant_type` to the grouping key, and retains every row
+belonging to each selected root. Empty training frames are returned unchanged,
+while null `root_id` values are rejected explicitly so rows cannot disappear
+silently from either operation.
+
+`validate_leakage_contract` checks seeds `0–4` for every released trait. On the
+current 30-root-per-trait dataset, every split contains 21 training roots and 9
+test roots, has zero root overlap, preserves all model and variant categories on
+both sides, and leaves at least five unique roots in the test set. The resulting
+machine-readable proof is written by the Experiment 3 runner to
+`experiments/experiment3/results/final/split_leakage_proof.csv`.
+
 ### WS-C: Predictive validity
 
 WS-C uses root-aware held-out prediction, unregularized `statsmodels` baselines,

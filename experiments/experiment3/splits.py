@@ -23,6 +23,8 @@ def make_split(df: pd.DataFrame, trait: str, seed: int) -> tuple[pd.Index, pd.In
     subset = df.loc[df["dimension"] == trait]
     if subset.empty:
         raise ValueError(f"No rows found for trait={trait!r}")
+    if subset["root_id"].isna().any():
+        raise ValueError(f"Trait {trait!r} contains null root_id values")
 
     root_ids = subset["root_id"].dropna().unique()
     if len(root_ids) < 2:
@@ -48,6 +50,10 @@ def subsample_low_n(train_df: pd.DataFrame, n: int, seed: int) -> pd.DataFrame:
     _validate_columns(train_df)
     if n not in ALLOWED_LOW_N:
         raise ValueError(f"n must be one of {sorted(ALLOWED_LOW_N)}")
+    if train_df.empty:
+        return train_df.copy()
+    if train_df["root_id"].isna().any():
+        raise ValueError("train_df contains null root_id values")
 
     rng = np.random.default_rng(seed)
     sampled_frames: list[pd.DataFrame] = []
