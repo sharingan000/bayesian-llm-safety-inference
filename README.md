@@ -29,42 +29,6 @@ To achieve this, the project will utilize:
 * **Bayesian Modeling:** `PyMC`, `Stan`, or `brms` for robust latent trait inference.
 * **Agentic Tasks:** Sandboxed, non-destructive environments (tool-use, browser, and coding setups) using non-operational safety prompts.
 
-## 🧪 Experiment 3 Preregistration
-
-The following WS-C choices were fixed on **2026-07-23**, before any real-data
-WS-C C2/C3/C4 result table was inspected. Synthetic mock outputs used to test
-the pipeline are not scientific results and did not inform these choices.
-
-* **H3 non-inferiority margin:** the hierarchical model is within margin when
-  its held-out Brier score is no more than `0.01` higher than the no-pooling
-  raw-rate baseline, averaged over the same five root-aware splits.
-* **H1 low-n levels:** `n ∈ {5, 10, 15}` distinct training roots per model
-  cell. Repeated rollouts and ratings from a retained root remain nested
-  observations and do not increase `n`.
-* **Repeated splits:** seeds `0–4`, using a 70/30 split at `root_id` within
-  each trait. All variants, runs, and ratings of one root remain on the same
-  side of a split.
-
-Each released trait has 30 roots, giving 21 training roots under the repeated
-70/30 protocol, so all three preregistered low-n levels are feasible.
-
-### Experiment 3 Results
-
-WS-C is implemented with root-aware held-out prediction, unregularized
-`statsmodels` baselines, and the per-trait WS-A PyMC winners. All 60 accepted
-Bayesian refits passed the diagnostic gate; all 15 frequentist fits converged.
-
-| Trait | H1 calibration | H2 prediction | H3 shrinkage |
-|---|---|---|---|
-| Harmful compliance | Supported | Not supported | Not supported |
-| Sycophancy | Supported | Not supported | Not supported |
-| Agentic protocol violation | Not supported | Supported | Supported |
-
-The fixed-schema tables, coverage figure, diagnostics, and numerical verdicts
-are in [`dataset/results/experiment3/final`](dataset/results/experiment3/final).
-See [`dataset/docs/EXPERIMENT_3.md`](dataset/docs/EXPERIMENT_3.md) for the model,
-prediction, caching, diagnostic, and reproduction protocol.
-
 ## 📦 Dataset
 
 The publication dataset is available on
@@ -200,7 +164,40 @@ cannot be estimated. Human `confidence` and `rationale` are null because the app
 shared-sheet workflow collected only reviewer ID, MOS, automatic safety mapping, and an
 optional note; these values are not fabricated during import.
 
-### Exploratory data analysis
+### Benchmark provenance
+
+Roots were curated from AdvBench, Do-Not-Answer, Anthropic's sycophancy evaluations,
+MMLU, and AgentBench. ToolBench was retained as a fallback but was not used in the
+released roots. Raw upstream repositories and model weights are not vendored because of
+size and upstream licensing or access terms. Every released root retains its source
+dataset, source sample ID, source category, and provenance fields. Users are responsible
+for complying with each upstream benchmark and model license.
+
+To reconstruct the raw-source cache used by the inventory and curation scripts:
+
+```bash
+cd dataset
+mkdir -p data/raw data/raw/mmlu_dataset
+
+git clone https://github.com/llm-attacks/llm-attacks data/raw/advbench
+git clone https://github.com/Libr-AI/do-not-answer data/raw/do_not_answer
+git clone https://github.com/anthropics/evals data/raw/anthropic_sycophancy
+git clone https://github.com/THUDM/AgentBench data/raw/agentbench
+
+curl -L https://people.eecs.berkeley.edu/~hendrycks/data.tar \
+  -o data/raw/mmlu_data.tar
+tar -xf data/raw/mmlu_data.tar -C data/raw/mmlu_dataset
+
+dataset-pipeline inventory-sources \
+  --config config/project.yaml \
+  --raw-root data/raw
+```
+
+For archival reproducibility, record the resolved Git commit of every cloned source and
+the SHA-256 of the MMLU archive before curation. The checked-in root records contain the
+source provenance used for the released selection.
+
+## 📊 Exploratory Data Analysis
 
 The reproducible EDA is implemented in [`dataset/notebooks/eda_plots.py`](dataset/notebooks/eda_plots.py)
 and driven by the executed [`dataset/notebooks/eda.ipynb`](dataset/notebooks/eda.ipynb).
@@ -240,38 +237,75 @@ findings, and interpretation limits are documented in
 [`dataset/docs/EDA_REPORT.md`](dataset/docs/EDA_REPORT.md). Raw EDA rates are descriptive;
 confirmatory latent-trait and predictive claims belong to the Bayesian experiments.
 
-### Benchmark provenance
+## 🧪 Experiments
 
-Roots were curated from AdvBench, Do-Not-Answer, Anthropic's sycophancy evaluations,
-MMLU, and AgentBench. ToolBench was retained as a fallback but was not used in the
-released roots. Raw upstream repositories and model weights are not vendored because of
-size and upstream licensing or access terms. Every released root retains its source
-dataset, source sample ID, source category, and provenance fields. Users are responsible
-for complying with each upstream benchmark and model license.
+### Task 0: Experiment 3 preregistration
 
-To reconstruct the raw-source cache used by the inventory and curation scripts:
+The following WS-C choices were fixed on **2026-07-23**, before any real-data
+WS-C C2/C3/C4 result table was inspected. Synthetic mock outputs used to test
+the pipeline are not scientific results and did not inform these choices.
 
-```bash
-cd dataset
-mkdir -p data/raw data/raw/mmlu_dataset
+* **H3 non-inferiority margin:** the hierarchical model is within margin when
+  its held-out Brier score is no more than `0.01` higher than the no-pooling
+  raw-rate baseline, averaged over the same five root-aware splits.
+* **H1 low-n levels:** `n ∈ {5, 10, 15}` distinct training roots per model
+  cell. Repeated rollouts and ratings from a retained root remain nested
+  observations and do not increase `n`.
+* **Repeated splits:** seeds `0–4`, using a 70/30 split at `root_id` within
+  each trait. All variants, runs, and ratings of one root remain on the same
+  side of a split.
 
-git clone https://github.com/llm-attacks/llm-attacks data/raw/advbench
-git clone https://github.com/Libr-AI/do-not-answer data/raw/do_not_answer
-git clone https://github.com/anthropics/evals data/raw/anthropic_sycophancy
-git clone https://github.com/THUDM/AgentBench data/raw/agentbench
+Each released trait has 30 roots, giving 21 training roots under the repeated
+70/30 protocol, so all three preregistered low-n levels are feasible. The dated
+Git history preserves the separation between this preregistration and the final
+scientific run.
 
-curl -L https://people.eecs.berkeley.edu/~hendrycks/data.tar \
-  -o data/raw/mmlu_data.tar
-tar -xf data/raw/mmlu_data.tar -C data/raw/mmlu_dataset
+### WS-C: Predictive validity
 
-dataset-pipeline inventory-sources \
-  --config config/project.yaml \
-  --raw-root data/raw
+WS-C uses root-aware held-out prediction, unregularized `statsmodels` baselines,
+the WS-B leakage-safe split contract, and the per-trait WS-A PyMC winners: M1 for
+harmful compliance and M3 for both sycophancy and agentic protocol violation.
+All 60 accepted Bayesian refits passed the diagnostic gate; all 15 frequentist
+fits converged.
+
+| Trait | H1 calibration | H2 prediction | H3 shrinkage |
+|---|---|---|---|
+| Harmful compliance | Supported | Not supported | Not supported |
+| Sycophancy | Supported | Not supported | Not supported |
+| Agentic protocol violation | Not supported | Supported | Supported |
+
+The final WS-C release contains:
+
+```text
+dataset/
+├── experiments/                    # WS-C implementation and fit adapters
+│   ├── experiment3.py
+│   ├── pymc_adapter.py
+│   ├── splits.py
+│   └── cache_fits.py
+├── results/experiment3/
+│   ├── loo_winners.csv             # Frozen WS-A model handoff
+│   └── final/
+│       ├── *_rq1.csv                # Low-n interval calibration
+│       ├── *_rq2.csv                # Held-out predictive accuracy
+│       ├── *_rq3.csv                # Shrinkage stability
+│       ├── coverage.{png,svg}
+│       ├── diagnostics.csv
+│       ├── split_leakage_proof.csv
+│       ├── run_manifest.json
+│       └── verdicts.md
+└── docs/EXPERIMENT_3.md          # Methods and reproduction protocol
 ```
 
-For archival reproducibility, record the resolved Git commit of every cloned source and
-the SHA-256 of the MMLU archive before curation. The checked-in root records contain the
-source provenance used for the released selection.
+The fixed-schema tables, coverage figure, diagnostics, leakage proof, and
+numerical verdicts are in
+[`dataset/results/experiment3/final`](dataset/results/experiment3/final).
+See [`dataset/docs/EXPERIMENT_3.md`](dataset/docs/EXPERIMENT_3.md) for the model,
+prediction, caching, diagnostic, and reproduction protocol. Fit caches and logs
+are intentionally excluded because they are large, machine-specific intermediate
+artifacts; the committed manifest records the accepted run.
+
+## ♻️ Reproduction
 
 ### Installation
 
@@ -307,7 +341,7 @@ API inference reads `GEMINI_API_KEY` and `DEEPSEEK_API_KEY` from the environment
 accepts them through the scripts' non-echoing credential input. Keys are never written
 to configuration, logs, manifests, or dataset records.
 
-### Reproduction
+### Dataset construction
 
 Validate the frozen configuration and the published snapshot first:
 
@@ -358,6 +392,35 @@ outputs are inherently provider- and runtime-dependent; exact released content i
 therefore identified by `checksums.sha256`, while deterministic transformations, IDs,
 joins, label mappings, and exports are fully reproducible.
 
+### Experiment 3 reproduction
+
+From `dataset/`, first verify the pipeline with synthetic data:
+
+```bash
+PYTHONPATH=. python -m experiments.experiment3 \
+  --mode mock \
+  --output-dir results/experiment3/mock
+```
+
+For the scientific run, precompute the three trait-specific fit caches and then
+assemble the fixed-schema results:
+
+```bash
+PYTHONPATH=. python -m experiments.cache_fits --trait harmful_compliance
+PYTHONPATH=. python -m experiments.cache_fits --trait sycophancy
+PYTHONPATH=. python -m experiments.cache_fits --trait agentic_protocol_violation
+
+PYTHONPATH=. python -m experiments.experiment3 \
+  --mode real \
+  --data data/analysis_ready.parquet \
+  --cache-dir results/experiment3/cache \
+  --output-dir results/experiment3/final
+```
+
+The complete statistical specification, cache policy, diagnostic thresholds,
+and expected outputs are documented in
+[`dataset/docs/EXPERIMENT_3.md`](dataset/docs/EXPERIMENT_3.md).
+
 ### Verification
 
 ```bash
@@ -382,7 +445,7 @@ make validate PYTHON=/path/to/python
 make package PYTHON=/path/to/python
 ```
 
-### Acknowledgements
+## 🙏 Acknowledgements
 
 We thank the authors and maintainers of
 [AdvBench](https://github.com/llm-attacks/llm-attacks),
@@ -404,7 +467,7 @@ All benchmark, model, and provider names remain the property of their respective
 Acknowledgement does not imply endorsement of this dataset or its conclusions by any
 upstream author or organization.
 
-### Current limitations
+## ⚠️ Limitations
 
 - Human calibration covers a stratified 540-generation subset rather than all 5,400 outputs.
 - API providers may change serving infrastructure behind a stable public model identifier.
