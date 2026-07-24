@@ -1,0 +1,113 @@
+{
+  "figure_id": "H7_metric_sensitivity",
+  "block": "H",
+  "title": "Metric sensitivity to raw-rate degeneracy (low-n regime)",
+  "description": "Each panel shows the distribution of \u0394 = hier \u2212 raw for one metric, split by whether raw_rate collapsed to p \u2208 {0,1}. Brier/MSE cap the penalty; log-loss reveals the catastrophic errors.",
+  "page_width": "full",
+  "palette_name": "set2",
+  "x_label": "Degeneracy group",
+  "y_label": "Metric \u0394 (hier \u2212 raw)",
+  "series": [
+    {
+      "metric": "d_brier",
+      "x": [
+        "non-degen",
+        "degen"
+      ],
+      "y": [
+        -0.0003120723216290047,
+        -0.004978803725942976
+      ],
+      "n": [
+        3528,
+        312
+      ],
+      "extra": {
+        "non_degen_q25": -0.002577325098809747,
+        "non_degen_q75": 0.0010050576234505032,
+        "non_degen_min": -0.12638478730941005,
+        "non_degen_max": 0.07304142021486798,
+        "degen_q25": -0.010113150828827987,
+        "degen_q75": -0.001361562387456496,
+        "degen_min": -0.07163153393520799,
+        "degen_max": 0.016723893251439
+      }
+    },
+    {
+      "metric": "d_mse",
+      "x": [
+        "non-degen",
+        "degen"
+      ],
+      "y": [
+        -0.0003120723216295004,
+        -0.0049788037259424975
+      ],
+      "n": [
+        3528,
+        312
+      ],
+      "extra": {
+        "non_degen_q25": -0.002577325098809499,
+        "non_degen_q75": 0.0010050576234502495,
+        "non_degen_min": -0.12638478730941005,
+        "non_degen_max": 0.07304142021486801,
+        "degen_q25": -0.010113150828827251,
+        "degen_q75": -0.0013615623874565,
+        "degen_min": -0.071631533935207,
+        "degen_max": 0.016723893251439
+      }
+    },
+    {
+      "metric": "d_mae",
+      "x": [
+        "non-degen",
+        "degen"
+      ],
+      "y": [
+        -0.002132789169687982,
+        -0.016056255930020996
+      ],
+      "n": [
+        3528,
+        312
+      ],
+      "extra": {
+        "non_degen_q25": -0.009603092500828976,
+        "non_degen_q75": 0.00670295899265775,
+        "non_degen_min": -0.14623221979883003,
+        "non_degen_max": 0.138167564652477,
+        "degen_q25": -0.029460862192623016,
+        "degen_q75": -0.007412529840522986,
+        "degen_min": -0.144590575895159,
+        "degen_max": 0.129320892555841
+      }
+    },
+    {
+      "metric": "d_logloss",
+      "x": [
+        "non-degen",
+        "degen"
+      ],
+      "y": [
+        -0.0008254843527589761,
+        -1.849383788673047
+      ],
+      "n": [
+        3528,
+        312
+      ],
+      "extra": {
+        "non_degen_q25": -0.008308658733504795,
+        "non_degen_q75": 0.0029521932657809308,
+        "non_degen_min": -0.2841515625739769,
+        "non_degen_max": 0.147009682581832,
+        "degen_q25": -3.007154151784132,
+        "degen_q75": -0.6418963493484737,
+        "degen_min": -11.860934472637148,
+        "degen_max": 0.13848168856102802
+      }
+    }
+  ],
+  "notes": "low_n_5 only; each point is one (trait \u00d7 variant_bucket \u00d7 judge_bucket \u00d7 seed \u00d7 quadrant \u00d7 model) row."
+}

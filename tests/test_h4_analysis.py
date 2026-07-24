@@ -131,13 +131,32 @@ def test_json_schema(df, tmp_path):
         assert key in saved, f"Missing key {key!r} in JSON"
 
 
+def test_metric_sensitivity_degen_logloss_dominates(df):
+    """Degen cells: log-loss median Δ must be >> brier median Δ in magnitude."""
+    merge_keys = ["trait", "variant_bucket", "judge_bucket", "train_regime", "seed", "quadrant", "model_id"]
+    hier = df[df["method"] == "hierarchical"][merge_keys + ["p", "brier", "logloss"]].rename(
+        columns={"p": "p_h", "brier": "brier_h", "logloss": "logloss_h"}
+    )
+    raw = df[df["method"] == "raw_rate"][merge_keys + ["p", "brier", "logloss"]].rename(
+        columns={"p": "p_r", "brier": "brier_r", "logloss": "logloss_r"}
+    )
+    wide = hier.merge(raw, on=merge_keys)
+    wide["degen"] = wide["p_r"].isin([0.0, 1.0])
+    sub = wide[wide["train_regime"] == "low_n_5"]
+    degen = sub[sub["degen"]]
+    median_logloss_delta = float((degen["logloss_h"] - degen["logloss_r"]).median())
+    median_brier_delta   = float((degen["brier_h"]   - degen["brier_r"]).median())
+    # logloss delta must be at least 100x larger in magnitude
+    assert abs(median_logloss_delta) > 100 * abs(median_brier_delta), (
+        f"Expected |logloss Δ| >> |brier Δ| on degen cells; got {median_logloss_delta:.3f} vs {median_brier_delta:.4f}"
+    )
+
+
 def test_all_required_figures_run(df, diag, tmp_path):
     diag_fns = {hp.plot_effect_vs_trainsize, hp.plot_diff_by_trainsize_boxplot}
     for fn in hp.REQUIRED_FIGURES:
         if fn in diag_fns:
             fig, summary = fn(df, diag, save_dir=tmp_path)
-        elif fn is hp.plot_loss_by_quadrant:
-            fig, summary = fn(df, save_dir=tmp_path)
         else:
             fig, summary = fn(df, save_dir=tmp_path)
         plt.close(fig)

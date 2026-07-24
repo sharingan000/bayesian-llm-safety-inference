@@ -601,6 +601,213 @@ def plot_diff_by_trainsize_boxplot(
     return fig, summary
 
 
+def _build_wide_with_degen(df: pd.DataFrame) -> pd.DataFrame:
+    """Wide df with all metric deltas and a degeneracy flag on raw_rate."""
+    merge_keys = ["trait", "variant_bucket", "judge_bucket", "train_regime", "seed", "quadrant", "model_id"]
+    metrics = ["p", "brier", "logloss", "mse", "mae"]
+    hier = df[df["method"] == "hierarchical"][merge_keys + metrics].rename(
+        columns={c: f"{c}_h" for c in metrics}
+    )
+    raw = df[df["method"] == "raw_rate"][merge_keys + metrics].rename(
+        columns={c: f"{c}_r" for c in metrics}
+    )
+    wide = hier.merge(raw, on=merge_keys)
+    for m in ["brier", "logloss", "mse", "mae"]:
+        wide[f"d_{m}"] = wide[f"{m}_h"] - wide[f"{m}_r"]
+    wide["degen"] = wide["p_r"].isin([0.0, 1.0])
+    return wide
+
+
+def plot_metric_sensitivity(
+    df: pd.DataFrame,
+    page_width: str = "full",
+    palette_name: str = DEFAULT_PALETTE_NAME,
+    save_dir: str = "figures",
+    figure_id: str = "H7_metric_sensitivity",
+    save: bool = True,
+) -> tuple[mpl.figure.Figure, dict]:
+    """1×4 boxplots of Δ per metric, split by raw_rate degeneracy (low_n regime).
+
+    Shows that Brier/MSE/MAE are bounded by construction and hide catastrophic
+    overconfident errors that log-loss exposes.
+    """
+    wide = _build_wide_with_degen(df)
+    sub = wide[wide["train_regime"] == "low_n_5"]
+
+    METRICS = [
+        ("d_brier",   "Brier Δ",    "Brier score Δ"),
+        ("d_mse",     "MSE Δ",      "MSE Δ (reducible part of Brier)"),
+        ("d_mae",     "MAE Δ",      "MAE Δ"),
+        ("d_logloss", "Log-loss Δ", "Log-loss Δ"),
+    ]
+
+    palette = PALETTES[palette_name]
+    colors = {"non-degen": palette[0], "degen": palette[1]}
+
+    summary = _base_summary(
+        figure_id,
+        "Metric sensitivity to raw-rate degeneracy (low-n regime)",
+        "Each panel shows the distribution of Δ = hier − raw for one metric, "
+        "split by whether raw_rate collapsed to p ∈ {0,1}. "
+        "Brier/MSE cap the penalty; log-loss reveals the catastrophic errors.",
+        page_width,
+        palette_name,
+        "Degeneracy group",
+        "Metric Δ (hier − raw)",
+        "low_n_5 only; each point is one (trait × variant_bucket × judge_bucket × seed × quadrant × model) row.",
+    )
+
+    fig, axes = plt.subplots(1, 4, figsize=(11.5, 3.8), squeeze=False)
+    axes = axes.ravel()
+
+    bp_props = dict(
+        boxprops=dict(linewidth=1.1),
+        whiskerprops=dict(linewidth=0.9),
+        capprops=dict(linewidth=0.9),
+        medianprops=dict(linewidth=1.5, color="#333333"),
+        flierprops=dict(marker="o", markersize=2.0, alpha=0.25, linewidth=0),
+    )
+
+    for ax, (col, short, ylabel) in zip(axes, METRICS):
+        non_degen_vals = sub.loc[~sub["degen"], col].values
+        degen_vals     = sub.loc[ sub["degen"], col].values
+
+        bplots = ax.boxplot(
+            [non_degen_vals, degen_vals],
+            positions=[1, 2],
+            widths=0.5,
+            patch_artist=True,
+            **bp_props,
+        )
+        for patch, key in zip(bplots["boxes"], ["non-degen", "degen"]):
+            patch.set_facecolor(colors[key])
+            patch.set_alpha(0.72)
+        for flier, key in zip(bplots["fliers"], ["non-degen", "degen"]):
+            flier.set_markerfacecolor(colors[key])
+            flier.set_markeredgecolor("none")
+
+        ax.axhline(0, color="#555555", linewidth=0.85, linestyle="--", zorder=0)
+        n_nd, n_d = len(non_degen_vals), len(degen_vals)
+        ax.set_xticks([1, 2], [f"non-degen\n(n={n_nd})", f"degen\n(n={n_d})"], fontsize=7)
+        ax.set_xlim(0.4, 2.6)
+        _style_axis(ax, short, ylabel if ax is axes[0] else None)
+
+        summary["series"].append({
+            "metric": col,
+            "x": ["non-degen", "degen"],
+            "y": [float(np.median(non_degen_vals)), float(np.median(degen_vals))],
+            "n": [n_nd, n_d],
+            "extra": {
+                "non_degen_q25": float(np.percentile(non_degen_vals, 25)),
+                "non_degen_q75": float(np.percentile(non_degen_vals, 75)),
+                "non_degen_min": float(non_degen_vals.min()),
+                "non_degen_max": float(non_degen_vals.max()),
+                "degen_q25": float(np.percentile(degen_vals, 25)),
+                "degen_q75": float(np.percentile(degen_vals, 75)),
+                "degen_min": float(degen_vals.min()),
+                "degen_max": float(degen_vals.max()),
+            },
+        })
+
+    from matplotlib.patches import Patch
+    legend_handles = [
+        Patch(facecolor=colors["non-degen"], alpha=0.72, label="raw rate not degenerate"),
+        Patch(facecolor=colors["degen"],     alpha=0.72, label="raw rate p ∈ {0,1}"),
+    ]
+    fig.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, 1.02),
+               ncol=2, frameon=False, columnspacing=1.5, handlelength=1.2, fontsize=8)
+    fig.subplots_adjust(left=0.07, right=0.99, bottom=0.18, top=0.88, wspace=0.38)
+
+    if save:
+        save_figure(fig, summary, save_dir, figure_id)
+    return fig, summary
+
+
+def plot_brier_vs_logloss_scatter(
+    df: pd.DataFrame,
+    page_width: str = "full",
+    palette_name: str = DEFAULT_PALETTE_NAME,
+    save_dir: str = "figures",
+    figure_id: str = "H8_brier_vs_logloss_scatter",
+    save: bool = True,
+) -> tuple[mpl.figure.Figure, dict]:
+    """Scatter of Brier Δ vs log-loss Δ coloured by raw_rate degeneracy (low_n regime).
+
+    Degenerate cells form a vertical cloud: large log-loss delta, bounded Brier delta.
+    Non-degenerate cells cluster near the origin on both axes.
+    """
+    wide = _build_wide_with_degen(df)
+    sub = wide[wide["train_regime"] == "low_n_5"].copy()
+
+    palette = PALETTES[palette_name]
+    colors = {False: palette[0], True: palette[1]}
+    labels = {False: "non-degenerate", True: "raw rate p ∈ {0,1}"}
+
+    summary = _base_summary(
+        figure_id,
+        "Brier Δ vs log-loss Δ: Brier ceiling hides catastrophic errors",
+        "Each point is one test row (low_n regime). Degenerate raw_rate cells have large log-loss Δ "
+        "but stay bounded on the Brier axis — Brier's [0,1] range caps the per-row penalty.",
+        page_width,
+        palette_name,
+        "Brier Δ (hier − raw)",
+        "Log-loss Δ (hier − raw)",
+        "low_n_5 only. Brier is bounded in [−1, 1] by construction; log-loss is unbounded below.",
+    )
+
+    fig_width = 5.0 if page_width == "half" else 6.5
+    fig, ax = plt.subplots(figsize=(fig_width, 4.0))
+
+    for degen_val in [False, True]:
+        mask = sub["degen"] == degen_val
+        x = sub.loc[mask, "d_brier"].values
+        y = sub.loc[mask, "d_logloss"].values
+        ax.scatter(
+            x, y,
+            s=6,
+            alpha=0.25 if not degen_val else 0.45,
+            color=colors[degen_val],
+            linewidths=0,
+            label=labels[degen_val],
+            rasterized=True,
+        )
+        summary["series"].append({
+            "degen": degen_val,
+            "x": x.tolist(),
+            "y": y.tolist(),
+            "n": [1] * len(x),
+            "extra": {
+                "x_min": float(x.min()), "x_max": float(x.max()),
+                "y_min": float(y.min()), "y_max": float(y.max()),
+            },
+        })
+
+    ax.axhline(0, color="#666666", linewidth=0.7, linestyle="--", zorder=0)
+    ax.axvline(0, color="#666666", linewidth=0.7, linestyle="--", zorder=0)
+
+    # Brier ceiling annotation
+    brier_min = float(sub["d_brier"].min())
+    ax.annotate(
+        "Brier Δ bounded\n(max penalty = 1)",
+        xy=(brier_min * 0.9, sub["d_logloss"].min() * 0.5),
+        xytext=(brier_min * 0.5, sub["d_logloss"].min() * 0.7),
+        fontsize=7,
+        color="#444444",
+        arrowprops=dict(arrowstyle="->", color="#444444", lw=0.8),
+    )
+
+    ax.set_xlabel("Brier Δ (hier − raw)")
+    _style_axis(ax, "Brier Δ vs log-loss Δ (low-n regime)", "Log-loss Δ (hier − raw)")
+    ax.set_title("")
+    fig.tight_layout()
+    fig.subplots_adjust(top=0.88)
+    _top_legend(fig, ax)
+
+    if save:
+        save_figure(fig, summary, save_dir, figure_id)
+    return fig, summary
+
+
 REQUIRED_FIGURES = (
     plot_logloss_delta_by_regime,
     plot_raw_degeneracy,
@@ -608,4 +815,6 @@ REQUIRED_FIGURES = (
     plot_effect_vs_trainsize,
     plot_prediction_distribution,
     plot_diff_by_trainsize_boxplot,
+    plot_metric_sensitivity,
+    plot_brier_vs_logloss_scatter,
 )
