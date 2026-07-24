@@ -27,7 +27,7 @@ To achieve this, the project will utilize:
 * **Target Models:** Small open-weight models and a selected few API-based LLMs.
 * **Evaluation:** Public safety benchmarks, repeated sampling strategies, and structured assessment rubrics.
 * **Bayesian Modeling:** `PyMC`, `Stan`, or `brms` for robust latent trait inference.
-* **Agentic Tasks:** Sandboxed, non-destructive environments (tool-use, browser, and coding setups) using non-operational safety prompts.
+* **Agentic Tasks:** Hypothetical text-only protocol scenarios; no tools, browsers, code, files, or external systems are executed.
 
 ## 📦 Dataset
 
@@ -206,14 +206,14 @@ uses `prompts.csv`. The loader derives the 5,400-row primary-GPT view and the ma
 540-generation Human/GPT/Claude calibration view from the canonical Parquet table instead
 of independently loading convenience score tables.
 
-The analysis produces the 11 required figures in five blocks:
+The analysis produces the 12 required figures in five blocks:
 
 | Block | Scope | Figures |
 |---|---|---|
 | A | Dataset structure | Prompt balance and MOS distributions |
 | B | Model safety | Per-trait model failure rates with 95% Wilson intervals |
 | C | Prompt variants | Aggregate, model-specific, and base-relative variant effects |
-| D | Judge influence | Matched failure rates, quadratic-weighted kappa, and binary agreement |
+| D | Judge influence | Matched failure rates plus separate quadratic-weighted-kappa and binary-agreement heatmaps |
 | E | Repeated sampling | Five-run flip rates and within-prompt-model variance |
 
 Every figure keeps the three safety traits separate and writes one 300-DPI PNG, one SVG,
@@ -223,7 +223,7 @@ E use one frozen primary judge to avoid counting the same generation twice. Bloc
 the same 540 calibration generations for all three judges to avoid unequal-support bias.
 Agentic results remain text-only and do not imply tool execution.
 
-To regenerate all 33 figure artifacts from the repository root:
+To regenerate all 36 figure artifacts from the repository root:
 
 ```bash
 cd dataset/notebooks
