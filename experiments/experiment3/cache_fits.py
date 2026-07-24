@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .experiment3 import LOW_N_LEVELS, SEEDS, TRAITS, WS_A_WINNERS
+from .run import LOW_N_LEVELS, SEEDS, TRAITS, WS_A_WINNERS
 from .pymc_adapter import PyMCHierarchicalAdapter, SamplingConfig
 from .splits import make_split, subsample_low_n
 
@@ -54,9 +54,9 @@ def cache_trait_fits(
 def _main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trait", choices=TRAITS, required=True)
-    parser.add_argument("--data", default="data/analysis_ready.parquet")
-    parser.add_argument("--cache-dir", default="results/experiment3/cache")
-    parser.add_argument("--progress-dir", default="results/experiment3/logs")
+    parser.add_argument("--data", default="dataset/data/analysis_ready.parquet")
+    parser.add_argument("--cache-dir", default="experiments/experiment3/results/cache")
+    parser.add_argument("--progress-dir", default="experiments/experiment3/results/logs")
     parser.add_argument("--draws", type=int, default=3000)
     parser.add_argument("--tune", type=int, default=2000)
     parser.add_argument("--chains", type=int, default=4)

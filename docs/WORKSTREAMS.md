@@ -1,7 +1,7 @@
 # Dataset and Experiment Workstreams
 
 This document defines the ownership and artifact boundary of each completed
-workstream. All paths are relative to `dataset/`.
+workstream. All paths are relative to the repository root.
 
 ## Dataset Construction
 
@@ -9,13 +9,15 @@ Purpose: acquire and curate benchmark roots, generate matched prompt variants,
 collect repeated model outputs, merge LLM and human ratings, validate the data
 contract, and package the publication dataset.
 
-- Implementation: `src/dataset_pipeline/`, `scripts/`, and `tools/`
-- Frozen configuration: `config/`
-- Schemas: `schemas/`
-- Prompt templates: `prompts/`
-- Execution evidence: `provenance/`
-- Canonical release data: `data/`
-- Dataset documentation: `dataset_card.md`, `DATA_LICENSE.md`, and `docs/`
+- Implementation: `dataset/src/dataset_pipeline/`, `dataset/scripts/`, and
+  `dataset/tools/`
+- Frozen configuration: `dataset/config/`
+- Schemas: `dataset/schemas/`
+- Prompt templates: `dataset/prompts/`
+- Execution evidence: `dataset/provenance/`
+- Canonical release data: `dataset/data/`
+- Dataset documentation: `dataset/dataset_card.md`, `dataset/DATA_LICENSE.md`,
+  and `dataset/docs/`
 
 ## Exploratory Data Analysis
 
@@ -23,11 +25,11 @@ Purpose: describe dataset composition, model failure rates, prompt-variant
 effects, judge agreement, and repeated-run variability without making
 confirmatory Bayesian claims.
 
-- Executed notebook: `notebooks/eda.ipynb`
-- Plot implementation: `notebooks/eda_plots.py`
-- Figure outputs: `notebooks/figures/{png,svg,json}/`
-- Methods and findings: `docs/EDA_REPORT.md`
-- Tests: `tests/test_eda_plots.py`
+- Executed notebook: `analysis/eda/eda.ipynb`
+- Plot implementation: `analysis/eda/eda_plots.py`
+- Figure outputs: `analysis/eda/figures/{png,svg,json}/`
+- Methods and findings: `analysis/eda/REPORT.md`
+- Tests: `tests/test_eda.py`
 
 ## Experiment 3 Task 0
 
@@ -40,7 +42,8 @@ tables. Task 0 is a preregistration step, not a separate model-fitting program.
 - Split unit: `root_id`
 - Split seeds: 0 through 4
 - Train/test allocation: 70/30 within each trait
-- Human-readable record: `docs/EXPERIMENT_3.md`
+- Dedicated record: `experiments/experiment3/TASK_0_PREREGISTRATION.md`
+- Full experiment protocol: `experiments/experiment3/EXPERIMENT.md`
 
 The dated Git commit is the authoritative preregistration record. Later
 documentation may restate these decisions but must not replace that history.
@@ -51,30 +54,30 @@ Purpose: test low-n interval calibration, held-out predictive accuracy, and
 partial-pooling stability using the WS-A model winners and WS-B leakage-safe
 split contract.
 
-- WS-A and WS-B handoffs: `results/experiment3/inputs/`
-- Implementation: `experiments/`
-- Final scientific outputs: `results/experiment3/final/`
-- Methods and reproduction protocol: `docs/EXPERIMENT_3.md`
+- WS-A and WS-B handoffs: `experiments/experiment3/inputs/`
+- Implementation: `experiments/experiment3/`
+- Final scientific outputs: `experiments/experiment3/results/final/`
+- Methods and reproduction protocol: `experiments/experiment3/EXPERIMENT.md`
 - Tests: `tests/test_experiment3.py` and `tests/test_pymc_adapter.py`
 
 The `final/` directory is the only scientific WS-C result directory committed
 to Git. The following paths contain regenerable runtime intermediates and are
 excluded from Git:
 
-- `results/experiment3/cache/`
-- `results/experiment3/logs/`
-- `results/experiment3/mock/`
+- `experiments/experiment3/results/cache/`
+- `experiments/experiment3/results/logs/`
+- `experiments/experiment3/results/mock/`
 
 ## Dependency Order
 
 ```text
-Dataset construction
+Dataset construction --> EDA (descriptive)
         |
-        +--> EDA (descriptive)
-        |
-        +--> WS-A model selection ----+
-        |                              |
-        +--> WS-B leakage-safe splits -+--> Task 0 freeze --> WS-C
+        +--> WS-A model selection -----+
+        |                               |
+        +--> WS-B leakage-safe splits --+--> WS-C
+                                        |
+Task 0 preregistration -----------------+
 ```
 
 EDA and WS-C consume the same frozen analysis table but answer different

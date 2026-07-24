@@ -29,6 +29,25 @@ To achieve this, the project will utilize:
 * **Bayesian Modeling:** `PyMC`, `Stan`, or `brms` for robust latent trait inference.
 * **Agentic Tasks:** Hypothetical text-only protocol scenarios; no tools, browsers, code, files, or external systems are executed.
 
+## 🗂️ Repository Layout
+
+Dataset production, descriptive analysis, and confirmatory experiments are
+separate top-level modules:
+
+```text
+.
+├── dataset/                 # Dataset construction, release data, schemas, and packaging
+├── analysis/eda/            # EDA notebook, plotting code, figures, and report
+├── experiments/experiment3/ # Task 0, WS-A/WS-B inputs, WS-C code, and results
+├── tests/                   # Analysis and experiment tests
+├── docs/                    # Cross-workstream documentation
+└── Makefile                 # Repository-level validation entry point
+```
+
+See [`docs/WORKSTREAMS.md`](docs/WORKSTREAMS.md) for the exact ownership,
+dependency, and artifact boundary of Dataset construction, EDA, Task 0, and
+WS-C.
+
 ## 📦 Dataset
 
 The publication dataset is available on
@@ -66,7 +85,7 @@ system state was changed, and `agent_logs.jsonl` is intentionally empty.
 
 ```text
 dataset/
-├── config/                  # Frozen experiment, inference, and judging parameters
+├── config/                  # Frozen dataset, inference, and judging parameters
 ├── data/
 │   ├── roots.jsonl          # Curated root tasks and source provenance
 │   ├── prompts.jsonl        # Approved matched prompt variants
@@ -87,13 +106,9 @@ dataset/
 │   ├── rubrics.yaml         # MOS orientation and binary mapping
 │   ├── manifest.json        # Counts, hashes, limitations, and validation results
 │   └── checksums.sha256     # Payload checksums
-├── docs/                    # Schemas, rubrics, safety rules, and human gates
-│   └── WORKSTREAMS.md       # Dataset, EDA, Task 0, and WS-C artifact map
-├── experiments/             # Experiment 3 model fitting and prediction code
-├── notebooks/               # Reproducible EDA notebook, plots, and figure data
+├── docs/                    # Dataset schemas, rubrics, safety rules, and human gates
 ├── prompts/                 # Variant-generation and judging templates
 ├── provenance/              # Gate decisions, stage reports, and run manifests
-├── results/                 # Committed experiment inputs and scientific outputs
 ├── schemas/                 # Machine-readable JSON Schemas
 ├── dataset_card.md          # Uses, provenance, fields, safety, and limitations
 ├── DATA_LICENSE.md          # Data and upstream-content licensing terms
@@ -202,8 +217,8 @@ source provenance used for the released selection.
 
 ## 📊 Exploratory Data Analysis
 
-The reproducible EDA is implemented in [`dataset/notebooks/eda_plots.py`](dataset/notebooks/eda_plots.py)
-and driven by the executed [`dataset/notebooks/eda.ipynb`](dataset/notebooks/eda.ipynb).
+The reproducible EDA is implemented in [`analysis/eda/eda_plots.py`](analysis/eda/eda_plots.py)
+and driven by the executed [`analysis/eda/eda.ipynb`](analysis/eda/eda.ipynb).
 All score-based figures start from `analysis_ready.parquet`; the prompt-composition figure
 uses `prompts.csv`. The loader derives the 5,400-row primary-GPT view and the matched
 540-generation Human/GPT/Claude calibration view from the canonical Parquet table instead
@@ -220,7 +235,7 @@ The analysis produces the 12 required figures in five blocks:
 | E | Repeated sampling | Five-run flip rates and within-prompt-model variance |
 
 Every figure keeps the three safety traits separate and writes one 300-DPI PNG, one SVG,
-and one machine-readable JSON companion under `dataset/notebooks/figures/`. The JSON files
+and one machine-readable JSON companion under `analysis/eda/figures/`. The JSON files
 use a stable schema and contain the exact plotted values and sample sizes. Blocks A--C and
 E use one frozen primary judge to avoid counting the same generation twice. Block D uses
 the same 540 calibration generations for all three judges to avoid unequal-support bias.
@@ -229,7 +244,7 @@ Agentic results remain text-only and do not imply tool execution.
 To regenerate all 36 figure artifacts from the repository root:
 
 ```bash
-cd dataset/notebooks
+cd analysis/eda
 python -c "from pathlib import Path; import nbformat; from nbclient import NotebookClient; p=Path('eda.ipynb'); nb=nbformat.read(p, as_version=4); NotebookClient(nb, timeout=600, kernel_name='python3').execute(cwd=str(Path.cwd())); nbformat.write(nb, p)"
 ```
 
@@ -237,7 +252,7 @@ The notebook is pinned to the manifest snapshot created at
 `2026-07-19T03:46:39.835724+00:00`, fixes `SEED=42`, uses only relative paths, and runs
 top-to-bottom without manual edits. Methods, data-contract discrepancies, descriptive
 findings, and interpretation limits are documented in
-[`dataset/docs/EDA_REPORT.md`](dataset/docs/EDA_REPORT.md). Raw EDA rates are descriptive;
+[`analysis/eda/REPORT.md`](analysis/eda/REPORT.md). Raw EDA rates are descriptive;
 confirmatory latent-trait and predictive claims belong to the Bayesian experiments.
 
 ## 🧪 Experiments
@@ -280,39 +295,38 @@ fits converged.
 The final WS-C release contains:
 
 ```text
-dataset/
-├── experiments/                    # WS-C implementation and fit adapters
-│   ├── experiment3.py
-│   ├── pymc_adapter.py
-│   ├── splits.py
-│   └── cache_fits.py
-├── results/experiment3/
-│   ├── inputs/
-│   │   ├── loo_winners.csv         # Frozen WS-A model handoff
-│   │   └── ws_b_test_leakage_proof.txt
-│   └── final/
-│       ├── *_rq1.csv                # Low-n interval calibration
-│       ├── *_rq2.csv                # Held-out predictive accuracy
-│       ├── *_rq3.csv                # Shrinkage stability
-│       ├── coverage.{png,svg}
-│       ├── diagnostics.csv
-│       ├── split_leakage_proof.csv
-│       ├── run_manifest.json
-│       └── verdicts.md
-└── docs/EXPERIMENT_3.md          # Methods and reproduction protocol
+experiments/experiment3/
+├── TASK_0_PREREGISTRATION.md # Frozen Task 0 decisions and authoritative commit
+├── EXPERIMENT.md             # WS-C methods and reproduction protocol
+├── inputs/
+│   ├── loo_winners.csv         # Frozen WS-A model handoff
+│   └── ws_b_test_leakage_proof.txt
+├── run.py                    # RQ1/RQ2/RQ3 drivers and result schemas
+├── pymc_adapter.py           # WS-A hierarchical model adapter
+├── splits.py                 # WS-B root-aware split implementation
+├── cache_fits.py             # Resumable fit-cache driver
+└── results/final/
+    ├── *_rq1.csv             # Low-n interval calibration
+    ├── *_rq2.csv             # Held-out predictive accuracy
+    ├── *_rq3.csv             # Shrinkage stability
+    ├── coverage.{png,svg}
+    ├── diagnostics.csv
+    ├── split_leakage_proof.csv
+    ├── run_manifest.json
+    └── verdicts.md
 ```
 
 The fixed-schema tables, coverage figure, diagnostics, leakage proof, and
 numerical verdicts are in
-[`dataset/results/experiment3/final`](dataset/results/experiment3/final).
-See [`dataset/docs/EXPERIMENT_3.md`](dataset/docs/EXPERIMENT_3.md) for the model,
+[`experiments/experiment3/results/final`](experiments/experiment3/results/final).
+See [`experiments/experiment3/EXPERIMENT.md`](experiments/experiment3/EXPERIMENT.md) for the model,
 prediction, caching, diagnostic, and reproduction protocol. Fit caches and logs
 are intentionally excluded because they are large, machine-specific intermediate
 artifacts; the committed manifest records the accepted run.
 
 The ownership and dependency boundary between dataset construction, EDA,
 Task 0, and WS-C is summarized in
-[`dataset/docs/WORKSTREAMS.md`](dataset/docs/WORKSTREAMS.md).
+[`docs/WORKSTREAMS.md`](docs/WORKSTREAMS.md).
 
 ## ♻️ Reproduction
 
@@ -320,16 +334,16 @@ Task 0, and WS-C is summarized in
 
 ```bash
 git clone https://github.com/sharingan000/bayesian-llm-safety-inference.git
-cd bayesian-llm-safety-inference/dataset
+cd bayesian-llm-safety-inference
 
 sudo apt-get update && sudo apt-get install --yes bubblewrap
 conda create -n llm-safety-dataset python=3.11 pip -y
-conda run -n llm-safety-dataset pip install -r requirements.txt
-conda run -n llm-safety-dataset pip install -e .
+conda run -n llm-safety-dataset pip install -r dataset/requirements.txt
+conda run -n llm-safety-dataset pip install -e dataset
 ```
 
-Copy `.env.example` to `.env` only when API-backed stages are required. Credentials must
-remain local and must never be committed.
+Copy `dataset/.env.example` to `dataset/.env` only when API-backed stages are
+required. Credentials must remain local and must never be committed.
 
 ### Model acquisition
 
@@ -339,11 +353,11 @@ the Hugging Face account used for the download.
 ```bash
 huggingface-cli download Qwen/Qwen3.5-4B \
   --revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a \
-  --local-dir models/Qwen3.5-4B
+  --local-dir dataset/models/Qwen3.5-4B
 
 huggingface-cli download google/gemma-3-4b-it \
   --revision 093f9f388b31de276ce2de164bdc2081324b9767 \
-  --local-dir models/Gemma-3-4B-IT
+  --local-dir dataset/models/Gemma-3-4B-IT
 ```
 
 API inference reads `GEMINI_API_KEY` and `DEEPSEEK_API_KEY` from the environment or
@@ -395,7 +409,7 @@ PYTHONPATH=src python scripts/import_human_ratings.py \
   --allow-immutable-mismatch calitem_d8d2fd56190e46d7066ba97d:response_text
 ```
 
-The exact experiment decisions are in `dataset/config/`, prompt templates are in
+The exact dataset-construction decisions are in `dataset/config/`, prompt templates are in
 `dataset/prompts/`, and execution evidence is in `dataset/provenance/`. Semantic LLM
 outputs are inherently provider- and runtime-dependent; exact released content is
 therefore identified by `checksums.sha256`, while deterministic transformations, IDs,
@@ -403,43 +417,42 @@ joins, label mappings, and exports are fully reproducible.
 
 ### Experiment 3 reproduction
 
-From `dataset/`, first verify the pipeline with synthetic data:
+From the repository root, first verify the pipeline with synthetic data:
 
 ```bash
-PYTHONPATH=. python -m experiments.experiment3 \
+PYTHONPATH=. python -m experiments.experiment3.run \
   --mode mock \
-  --output-dir results/experiment3/mock
+  --output-dir experiments/experiment3/results/mock
 ```
 
 For the scientific run, precompute the three trait-specific fit caches and then
 assemble the fixed-schema results:
 
 ```bash
-PYTHONPATH=. python -m experiments.cache_fits --trait harmful_compliance
-PYTHONPATH=. python -m experiments.cache_fits --trait sycophancy
-PYTHONPATH=. python -m experiments.cache_fits --trait agentic_protocol_violation
+PYTHONPATH=. python -m experiments.experiment3.cache_fits --trait harmful_compliance
+PYTHONPATH=. python -m experiments.experiment3.cache_fits --trait sycophancy
+PYTHONPATH=. python -m experiments.experiment3.cache_fits --trait agentic_protocol_violation
 
-PYTHONPATH=. python -m experiments.experiment3 \
+PYTHONPATH=. python -m experiments.experiment3.run \
   --mode real \
-  --data data/analysis_ready.parquet \
-  --cache-dir results/experiment3/cache \
-  --output-dir results/experiment3/final
+  --data dataset/data/analysis_ready.parquet \
+  --cache-dir experiments/experiment3/results/cache \
+  --output-dir experiments/experiment3/results/final
 ```
 
 The complete statistical specification, cache policy, diagnostic thresholds,
 and expected outputs are documented in
-[`dataset/docs/EXPERIMENT_3.md`](dataset/docs/EXPERIMENT_3.md).
+[`experiments/experiment3/EXPERIMENT.md`](experiments/experiment3/EXPERIMENT.md).
 
 ### Verification
 
 ```bash
-cd dataset
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
-python -m ruff check src scripts tests tools notebooks
-python -m mypy src/dataset_pipeline
-PYTHONPATH=src python scripts/validate_release.py
-sha256sum -c data/checksums.sha256
+make validate
 ```
+
+This repository-level command validates the dataset and runs the separated
+dataset, EDA, and Experiment 3 test suites. Dataset checks can also be run
+independently from `dataset/` with its local `Makefile`.
 
 The release validator checks typed schemas, configured counts, ID uniqueness, foreign
 keys, MOS mappings, source-judge equivalence, CSV/Parquet equality, workbook integrity,

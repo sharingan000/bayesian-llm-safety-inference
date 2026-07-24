@@ -76,9 +76,10 @@ mpl.rcParams.update(
 )
 
 LOGGER = logging.getLogger(__name__)
+DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "dataset" / "data"
 
 
-def load_eda_data(data_dir: str | Path = "../data") -> dict[str, pd.DataFrame]:
+def load_eda_data(data_dir: str | Path = DEFAULT_DATA_DIR) -> dict[str, pd.DataFrame]:
     """Load the canonical EDA inputs and report contract discrepancies."""
     base = Path(data_dir)
     paths = {

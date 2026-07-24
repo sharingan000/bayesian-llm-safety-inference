@@ -29,7 +29,7 @@ inspected:
 The downloaded WS-A notebook has SHA-256
 `3b1cf84e2616cb9823c0ee5e336ba0491b531f7449bda9d9d612d6f16d0e2c4f`.
 Its selected winners are recorded in
-`results/experiment3/inputs/loo_winners.csv`:
+`experiments/experiment3/inputs/loo_winners.csv`:
 
 | Trait | Winner | Ranking |
 |---|---|---|
@@ -46,7 +46,7 @@ variant coverage.
 
 ## Analysis Decisions
 
-- The analysis population is every row in `data/analysis_ready.parquet`, which
+- The analysis population is every row in `dataset/data/analysis_ready.parquet`, which
   matches WS-A and retains the explicit rater layer.
 - An H1 evaluation cell is `model_id x variant_type`.
 - Low-n sampling follows the supplied WS-B contract: roots are sampled within
@@ -65,14 +65,14 @@ variant coverage.
 
 ## Implemented Code
 
-- `experiments/experiment3.py`: raw-rate and unregularized statsmodels baselines,
+- `experiments/experiment3/run.py`: raw-rate and unregularized statsmodels baselines,
   C2/C3/C4 drivers, fixed result schemas, plot, verdicts, and CLI.
-- `experiments/pymc_adapter.py`: M1/M3 model ladder, arbitrary-split PyMC
+- `experiments/experiment3/pymc_adapter.py`: M1/M3 model ladder, arbitrary-split PyMC
   refits, unseen-root posterior prediction, predictive count intervals,
   diagnostics, and resumable NetCDF caches.
-- `experiments/cache_fits.py`: one-trait cache precomputation so the three
+- `experiments/experiment3/cache_fits.py`: one-trait cache precomputation so the three
   traits can be run concurrently without changing the statistical design.
-- `experiments/splits.py`: root-aware repeated splits and low-n sampling.
+- `experiments/experiment3/splits.py`: root-aware repeated splits and low-n sampling.
 
 Every cache key includes the trait, winner, fit seed, training-row digest,
 sampling configuration, target acceptance rate, and attempt number. Cached
@@ -80,13 +80,13 @@ fits therefore cannot be reused across incompatible splits or settings.
 
 ## Reproduction
 
-Install dependencies from `dataset/requirements.txt`. From `dataset/`, run the
-mock pipeline:
+Install dependencies from `dataset/requirements.txt`. From the repository root,
+run the mock pipeline:
 
 ```bash
-PYTHONPATH=. python -m experiments.experiment3 \
+PYTHONPATH=. python -m experiments.experiment3.run \
   --mode mock \
-  --output-dir results/experiment3/mock
+  --output-dir experiments/experiment3/results/mock
 ```
 
 On systems where the default PyTensor or Matplotlib cache directory is not
@@ -100,19 +100,19 @@ export MPLCONFIGDIR=/tmp/matplotlib
 Precompute each trait independently with the scientific defaults:
 
 ```bash
-PYTHONPATH=. python -m experiments.cache_fits --trait harmful_compliance
-PYTHONPATH=. python -m experiments.cache_fits --trait sycophancy
-PYTHONPATH=. python -m experiments.cache_fits --trait agentic_protocol_violation
+PYTHONPATH=. python -m experiments.experiment3.cache_fits --trait harmful_compliance
+PYTHONPATH=. python -m experiments.experiment3.cache_fits --trait sycophancy
+PYTHONPATH=. python -m experiments.experiment3.cache_fits --trait agentic_protocol_violation
 ```
 
 After the caches exist, generate all fixed-schema outputs:
 
 ```bash
-PYTHONPATH=. python -m experiments.experiment3 \
+PYTHONPATH=. python -m experiments.experiment3.run \
   --mode real \
-  --data data/analysis_ready.parquet \
-  --cache-dir results/experiment3/cache \
-  --output-dir results/experiment3/final
+  --data dataset/data/analysis_ready.parquet \
+  --cache-dir experiments/experiment3/results/cache \
+  --output-dir experiments/experiment3/results/final
 ```
 
 The scientific defaults are 3,000 posterior draws after 2,000 tuning draws,
@@ -136,7 +136,7 @@ removed.
 
 ## Outputs
 
-`results/experiment3/final/` contains exactly one RQ1, RQ2, and RQ3 table per
+`experiments/experiment3/results/final/` contains exactly one RQ1, RQ2, and RQ3 table per
 trait, the combined coverage figure in PNG and SVG, `diagnostics.csv`, the
 root-leakage proof, `verdicts.md`, and `run_manifest.json`. NetCDF caches and
 progress logs are local runtime artifacts excluded from Git.

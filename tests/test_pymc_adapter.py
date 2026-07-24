@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from experiments.experiment3 import make_mock_data
-from experiments.pymc_adapter import (
+from experiments.experiment3.run import make_mock_data
+from experiments.experiment3.pymc_adapter import (
     PyMCHierarchicalAdapter,
     SamplingConfig,
     _build_model,

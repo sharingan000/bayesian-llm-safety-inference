@@ -10,5 +10,4 @@ data/processed/*.jsonl
 data/processed/*.csv
 data/processed/*.parquet
 logs/
-results/experiment3/mock/
 *.log

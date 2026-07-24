@@ -945,13 +945,13 @@ def make_mock_data(seed: int = 123) -> pd.DataFrame:
 def _main() -> None:
     parser = argparse.ArgumentParser(description="Run the WS-C Experiment 3 pipeline")
     parser.add_argument("--mode", choices=("mock", "real"), default="mock")
-    parser.add_argument("--data", default="data/analysis_ready.parquet")
+    parser.add_argument("--data", default="dataset/data/analysis_ready.parquet")
     parser.add_argument(
         "--output-dir",
-        default="results/experiment3/mock",
+        default="experiments/experiment3/results/mock",
         help="Directory for result tables, diagnostics, and the coverage figure",
     )
-    parser.add_argument("--cache-dir", default="results/experiment3/cache")
+    parser.add_argument("--cache-dir", default="experiments/experiment3/results/cache")
     parser.add_argument("--draws", type=int, default=3000)
     parser.add_argument("--tune", type=int, default=2000)
     parser.add_argument("--chains", type=int, default=4)

@@ -10,12 +10,12 @@ import pytest
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from notebooks import eda_plots as ep
+from analysis.eda import eda_plots as ep
 
 
 @pytest.fixture(scope="module")
 def eda_frames() -> dict[str, pd.DataFrame]:
-    frames = ep.load_eda_data("data")
+    frames = ep.load_eda_data("dataset/data")
     return {
         "prompts": frames["prompts"],
         "primary": frames["primary"],
@@ -82,14 +82,14 @@ def test_saved_artifact_triplet_has_fixed_json_schema(tmp_path, eda_frames):
 
 
 def test_loader_is_pinned_to_released_snapshot():
-    frames = ep.load_eda_data("data")
+    frames = ep.load_eda_data("dataset/data")
     assert {name: len(frame) for name, frame in frames.items()} == {
         "analysis": 11340,
         "primary": 5400,
         "human_comparison": 540,
         "prompts": 270,
     }
-    manifest = json.loads(Path("data/manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads(Path("dataset/data/manifest.json").read_text(encoding="utf-8"))
     assert manifest["created_at"] == ep.DATASET_MANIFEST_CREATED_AT
     assert set(frames["primary"]["rater_id"]) == {"gpt_5_6_sol_high"}
     assert set(frames["human_comparison"]["generation_id"]) == set(

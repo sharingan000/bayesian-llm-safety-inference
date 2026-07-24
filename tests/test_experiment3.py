@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from experiments.experiment3 import (
+from experiments.experiment3.run import (
     ExperimentConfig,
     MockHierarchicalAdapter,
     WS_A_WINNERS,
@@ -14,11 +14,15 @@ from experiments.experiment3 import (
     raw_rate,
     write_results,
 )
-from experiments.splits import make_split, subsample_low_n, validate_leakage_contract
+from experiments.experiment3.splits import (
+    make_split,
+    subsample_low_n,
+    validate_leakage_contract,
+)
 
 
 def test_released_data_passes_ws_b_contract() -> None:
-    frame = pd.read_parquet("data/analysis_ready.parquet")
+    frame = pd.read_parquet("dataset/data/analysis_ready.parquet")
     traits = sorted(frame["dimension"].unique())
     proof = validate_leakage_contract(frame, traits, range(5))
 
@@ -29,12 +33,24 @@ def test_released_data_passes_ws_b_contract() -> None:
     assert proof[checks].all().all()
 
 
-def test_ws_a_winner_mapping_matches_executed_notebook() -> None:
-    assert WS_A_WINNERS == {
+def test_ws_a_winner_mapping_matches_handoff() -> None:
+    expected = {
         "agentic_protocol_violation": "M3",
         "harmful_compliance": "M1",
         "sycophancy": "M3",
     }
+    handoff = pd.read_csv("experiments/experiment3/inputs/loo_winners.csv")
+
+    assert WS_A_WINNERS == expected
+    assert dict(zip(handoff["trait"], handoff["winner"], strict=True)) == expected
+
+
+def test_task0_decisions_remain_frozen() -> None:
+    config = ExperimentConfig()
+
+    assert config.seeds == (0, 1, 2, 3, 4)
+    assert config.low_n_levels == (5, 10, 15)
+    assert config.h3_brier_margin == 0.01
 
 
 def test_subsample_low_n_preserves_complete_selected_roots() -> None:
@@ -51,7 +67,7 @@ def test_subsample_low_n_preserves_complete_selected_roots() -> None:
 
 
 def test_released_low_n_cells_have_exact_root_counts() -> None:
-    frame = pd.read_parquet("data/analysis_ready.parquet")
+    frame = pd.read_parquet("dataset/data/analysis_ready.parquet")
     for trait in sorted(frame["dimension"].unique()):
         for seed in range(5):
             train_idx, _ = make_split(frame, trait, seed)

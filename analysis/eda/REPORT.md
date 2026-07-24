@@ -42,6 +42,6 @@ These findings are descriptive and unadjusted. Confirmatory claims about latent 
 
 ## Reproduction
 
-From `dataset/notebooks/`, execute `eda.ipynb` top-to-bottom in an environment containing the packages pinned in `dataset/requirements.txt`. The notebook writes 11 matched artifact triplets to `figures/png/`, `figures/svg/`, and `figures/json/`.
+From `analysis/eda/`, execute `eda.ipynb` top-to-bottom in an environment containing the packages pinned in `dataset/requirements.txt`. The notebook writes 12 matched artifact triplets to `figures/png/`, `figures/svg/`, and `figures/json/`.
 
-The completed notebook was executed on a clean kernel with no cell errors. Automated checks verified all 11 functions in both single-trait and three-trait modes, the fixed JSON contract, 300-DPI PNG metadata, nonempty SVG output, and byte-identical figure artifacts across deterministic reruns. The full repository test suite passed with 93 tests, one intentional skip, and no EDA test failures.
+The completed notebook was executed on a clean kernel with no cell errors. Automated checks verified all 12 functions in both single-trait and three-trait modes, the fixed JSON contract, 300-DPI PNG metadata, nonempty SVG output, and byte-identical figure artifacts across deterministic reruns. The current repository test commands and status are recorded in the root README and continuous-integration workflow.
