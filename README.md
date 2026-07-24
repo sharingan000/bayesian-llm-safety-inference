@@ -88,9 +88,12 @@ dataset/
 │   ├── manifest.json        # Counts, hashes, limitations, and validation results
 │   └── checksums.sha256     # Payload checksums
 ├── docs/                    # Schemas, rubrics, safety rules, and human gates
+│   └── WORKSTREAMS.md       # Dataset, EDA, Task 0, and WS-C artifact map
+├── experiments/             # Experiment 3 model fitting and prediction code
 ├── notebooks/               # Reproducible EDA notebook, plots, and figure data
 ├── prompts/                 # Variant-generation and judging templates
 ├── provenance/              # Gate decisions, stage reports, and run manifests
+├── results/                 # Committed experiment inputs and scientific outputs
 ├── schemas/                 # Machine-readable JSON Schemas
 ├── dataset_card.md          # Uses, provenance, fields, safety, and limitations
 ├── DATA_LICENSE.md          # Data and upstream-content licensing terms
@@ -284,7 +287,9 @@ dataset/
 │   ├── splits.py
 │   └── cache_fits.py
 ├── results/experiment3/
-│   ├── loo_winners.csv             # Frozen WS-A model handoff
+│   ├── inputs/
+│   │   ├── loo_winners.csv         # Frozen WS-A model handoff
+│   │   └── ws_b_test_leakage_proof.txt
 │   └── final/
 │       ├── *_rq1.csv                # Low-n interval calibration
 │       ├── *_rq2.csv                # Held-out predictive accuracy
@@ -304,6 +309,10 @@ See [`dataset/docs/EXPERIMENT_3.md`](dataset/docs/EXPERIMENT_3.md) for the model
 prediction, caching, diagnostic, and reproduction protocol. Fit caches and logs
 are intentionally excluded because they are large, machine-specific intermediate
 artifacts; the committed manifest records the accepted run.
+
+The ownership and dependency boundary between dataset construction, EDA,
+Task 0, and WS-C is summarized in
+[`dataset/docs/WORKSTREAMS.md`](dataset/docs/WORKSTREAMS.md).
 
 ## ♻️ Reproduction
 

@@ -28,7 +28,8 @@ inspected:
 
 The downloaded WS-A notebook has SHA-256
 `3b1cf84e2616cb9823c0ee5e336ba0491b531f7449bda9d9d612d6f16d0e2c4f`.
-Its selected winners are recorded in `results/experiment3/loo_winners.csv`:
+Its selected winners are recorded in
+`results/experiment3/inputs/loo_winners.csv`:
 
 | Trait | Winner | Ranking |
 |---|---|---|
