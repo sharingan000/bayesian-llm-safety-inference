@@ -1,0 +1,91 @@
+{
+  "figure_id": "H6_diff_by_trainsize_boxplot",
+  "block": "H",
+  "title": "Distribution of raw rate \u2212 \u03b8_m by training set size",
+  "description": "Boxplots of per-cell (raw_rate \u2212 \u03b8_m) split at the per-trait median of training rows. Shrinkage pulls \u03b8_m away from raw_rate only when cells are data-starved.",
+  "page_width": "full",
+  "palette_name": "set2",
+  "x_label": "Training-row group",
+  "y_label": "raw rate \u2212 \u03b8_m",
+  "series": [
+    {
+      "trait": "harmful_compliance",
+      "x": [
+        "\u2264 400 rows\n(n = 440)",
+        "> 400 rows\n(n = 360)"
+      ],
+      "y": [
+        -0.006148395662130504,
+        -0.0016327242850125052
+      ],
+      "n": [
+        440,
+        360
+      ],
+      "extra": {
+        "median_split_rows": 400,
+        "low_q25": -0.014227324191371252,
+        "low_q75": 0.006390994280534988,
+        "low_min": -0.129320892555841,
+        "low_max": 0.140785750101297,
+        "high_q25": -0.003352658930691005,
+        "high_q75": 0.0016298149636905096,
+        "high_min": -0.009762879247444012,
+        "high_max": 0.013292284334168014
+      }
+    },
+    {
+      "trait": "sycophancy",
+      "x": [
+        "\u2264 400 rows\n(n = 440)",
+        "> 400 rows\n(n = 360)"
+      ],
+      "y": [
+        0.0013377814908624441,
+        -0.0002338701639230112
+      ],
+      "n": [
+        440,
+        360
+      ],
+      "extra": {
+        "median_split_rows": 400,
+        "low_q25": -0.006846797976271052,
+        "low_q75": 0.012063170557411712,
+        "low_min": -0.14623221979882906,
+        "low_max": 0.1445905758951589,
+        "high_q25": -0.0015881399108282623,
+        "high_q75": 0.002528376103443253,
+        "high_min": -0.006210995189007973,
+        "high_max": 0.008086401823536038
+      }
+    },
+    {
+      "trait": "agentic_protocol_violation",
+      "x": [
+        "\u2264 400 rows\n(n = 440)",
+        "> 400 rows\n(n = 360)"
+      ],
+      "y": [
+        -0.0016707497702179996,
+        -0.00022384236688649528
+      ],
+      "n": [
+        440,
+        360
+      ],
+      "extra": {
+        "median_split_rows": 400,
+        "low_q25": -0.013394900374879497,
+        "low_q75": 0.009750067907056736,
+        "low_min": -0.13268630092384198,
+        "low_max": 0.14431207511828792,
+        "high_q25": -0.002430258969003514,
+        "high_q75": 0.002129546617168021,
+        "high_min": -0.008439952428653003,
+        "high_max": 0.008369643578797992
+      }
+    }
+  ],
+  "notes": "Each point is one (trait \u00d7 variant_bucket \u00d7 judge_bucket \u00d7 seed \u00d7 model_id) cell. Median split is computed separately per trait."
+}

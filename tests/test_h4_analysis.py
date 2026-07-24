@@ -132,8 +132,9 @@ def test_json_schema(df, tmp_path):
 
 
 def test_all_required_figures_run(df, diag, tmp_path):
+    diag_fns = {hp.plot_effect_vs_trainsize, hp.plot_diff_by_trainsize_boxplot}
     for fn in hp.REQUIRED_FIGURES:
-        if fn is hp.plot_effect_vs_trainsize:
+        if fn in diag_fns:
             fig, summary = fn(df, diag, save_dir=tmp_path)
         elif fn is hp.plot_loss_by_quadrant:
             fig, summary = fn(df, save_dir=tmp_path)

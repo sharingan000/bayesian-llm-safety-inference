@@ -491,10 +491,121 @@ def plot_prediction_distribution(
     return fig, summary
 
 
+def plot_diff_by_trainsize_boxplot(
+    df: pd.DataFrame,
+    diag: pd.DataFrame,
+    page_width: str = "full",
+    palette_name: str = DEFAULT_PALETTE_NAME,
+    save_dir: str = "figures",
+    figure_id: str = "H6_diff_by_trainsize_boxplot",
+    save: bool = True,
+) -> tuple[mpl.figure.Figure, dict]:
+    """1×3 boxplots: distribution of (raw_rate − θ_m) split by train-rows < vs ≥ median."""
+    cell_keys = ["trait", "variant_bucket", "judge_bucket", "train_regime", "seed", "model_id"]
+    fit_keys  = ["trait", "variant_bucket", "judge_bucket", "train_regime", "seed"]
+
+    hier = df[df["method"] == "hierarchical"].drop_duplicates(subset=cell_keys)[cell_keys + ["p"]].rename(columns={"p": "p_h"})
+    raw  = df[df["method"] == "raw_rate"].drop_duplicates(subset=cell_keys)[cell_keys + ["p"]].rename(columns={"p": "p_r"})
+    cell = hier.merge(raw, on=cell_keys)
+    cell["diff"] = cell["p_r"] - cell["p_h"]
+
+    diag_rows = diag.groupby(fit_keys)["train_rows"].mean().reset_index()
+    cell = cell.merge(diag_rows, on=fit_keys)
+
+    palette = PALETTES[palette_name]
+    low_color  = palette[1]
+    high_color = palette[0]
+
+    summary = _base_summary(
+        figure_id,
+        "Distribution of raw rate − θ_m by training set size",
+        "Boxplots of per-cell (raw_rate − θ_m) split at the per-trait median of training rows. "
+        "Shrinkage pulls θ_m away from raw_rate only when cells are data-starved.",
+        page_width,
+        palette_name,
+        "Training-row group",
+        "raw rate − θ_m",
+        "Each point is one (trait × variant_bucket × judge_bucket × seed × model_id) cell. "
+        "Median split is computed separately per trait.",
+    )
+
+    fig, axes = plt.subplots(1, len(ALL_TRAITS), figsize=(10.5, 3.8), squeeze=False)
+    axes = axes.ravel()
+
+    bp_props = dict(
+        boxprops=dict(linewidth=1.1),
+        whiskerprops=dict(linewidth=0.9),
+        capprops=dict(linewidth=0.9),
+        medianprops=dict(linewidth=1.4, color="#333333"),
+        flierprops=dict(marker="o", markersize=2.5, alpha=0.35, linewidth=0),
+    )
+
+    for idx, (trait, ax) in enumerate(zip(ALL_TRAITS, axes)):
+        sub = cell[cell["trait"] == trait].copy()
+        median_rows = sub["train_rows"].median()
+
+        low  = sub.loc[sub["train_rows"] <= median_rows, "diff"].values
+        high = sub.loc[sub["train_rows"] >  median_rows, "diff"].values
+
+        low_label  = f"≤ {int(median_rows)} rows\n(n = {len(low)})"
+        high_label = f"> {int(median_rows)} rows\n(n = {len(high)})"
+
+        bplots = ax.boxplot(
+            [low, high],
+            positions=[1, 2],
+            widths=0.5,
+            patch_artist=True,
+            **bp_props,
+        )
+        for patch, color in zip(bplots["boxes"], [low_color, high_color]):
+            patch.set_facecolor(color)
+            patch.set_alpha(0.7)
+        for flier, color in zip(bplots["fliers"], [low_color, high_color]):
+            flier.set_markerfacecolor(color)
+            flier.set_markeredgecolor("none")
+
+        ax.axhline(0, color="#555555", linewidth=0.85, linestyle="--", zorder=0)
+        ax.set_xticks([1, 2], [low_label, high_label], fontsize=7)
+        ax.set_xlim(0.4, 2.6)
+        _style_axis(ax, TRAIT_NAMES[trait], "raw rate − θ_m" if idx == 0 else None)
+
+        summary["series"].append({
+            "trait": trait,
+            "x": [low_label, high_label],
+            "y": [float(np.median(low)), float(np.median(high))],
+            "n": [len(low), len(high)],
+            "extra": {
+                "median_split_rows": int(median_rows),
+                "low_q25": float(np.percentile(low, 25)),
+                "low_q75": float(np.percentile(low, 75)),
+                "low_min": float(low.min()),
+                "low_max": float(low.max()),
+                "high_q25": float(np.percentile(high, 25)),
+                "high_q75": float(np.percentile(high, 75)),
+                "high_min": float(high.min()),
+                "high_max": float(high.max()),
+            },
+        })
+
+    from matplotlib.patches import Patch
+    legend_handles = [
+        Patch(facecolor=low_color,  alpha=0.7, label="Low train rows (≤ median)"),
+        Patch(facecolor=high_color, alpha=0.7, label="High train rows (> median)"),
+    ]
+    fig.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, 1.01),
+               ncol=2, frameon=False, columnspacing=1.5, handlelength=1.2, fontsize=8)
+    fig.subplots_adjust(left=0.07, right=0.98, bottom=0.18, top=0.88, wspace=0.32)
+
+    if save:
+        save_figure(fig, summary, save_dir, figure_id)
+    return fig, summary
+
+
 REQUIRED_FIGURES = (
     plot_logloss_delta_by_regime,
     plot_raw_degeneracy,
     plot_loss_by_quadrant,
     plot_effect_vs_trainsize,
     plot_prediction_distribution,
+    plot_diff_by_trainsize_boxplot,
 )
